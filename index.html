@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075b45">
+<title>Muslim Life</title>
+<style>
+:root{--green:#075b45;--green2:#0b7659;--gold:#d8b45a;--cream:#f7f8f4;--ink:#18352d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:white;padding:28px 20px 34px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:27px;margin:0;font-weight:750}
+.sub{margin:9px 0 0;color:#e5f1eb;font-size:14px}
+select,button{font:inherit}
+.lang{background:#ffffff20;color:white;border:1px solid #ffffff66;border-radius:10px;padding:8px}
+main{max-width:680px;margin:-14px auto 0;padding:0 16px 30px}
+.date{background:white;border:1px solid #e8eee9;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px #163b2b0b}
+.date strong{display:block;color:var(--green);margin-bottom:5px}
+.prayers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 18px}
+.prayer{background:white;border:1px solid #e8eee9;border-radius:14px;padding:12px 8px;text-align:center}
+.prayer b{display:block;color:var(--green);font-size:14px}
+.prayer span{display:block;font-size:19px;font-weight:700;margin-top:7px}
+h2{font-size:18px;margin:20px 2px 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{border:1px solid #e6ece7;background:white;border-radius:17px;padding:18px 14px;text-align:left;min-height:105px;color:var(--ink);cursor:pointer}
+.tile .emoji{font-size:25px;display:block;margin-bottom:9px}
+.tile b{font-size:15px}
+.tile small{display:block;color:#718079;margin-top:5px}
+.panel{display:none;background:white;border:1px solid #e6ece7;border-radius:17px;padding:18px;margin-top:15px;line-height:1.55}
+.panel.active{display:block}
+.panel button{background:var(--green);color:white;border:0;border-radius:10px;padding:10px 14px;margin-top:10px}
+.note{font-size:13px;color:#68776f}
+footer{text-align:center;color:#839087;font-size:12px;padding:22px}
+@media(min-width:600px){main{padding-left:22px;padding-right:22px}.tiles{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><h1>Muslim Life</h1><p class="sub" id="tagline">Твой помощник в повседневной жизни мусульманина</p></div>
+ <select class="lang" id="lang" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="ar">AR</option></select></div>
+</header>
+<main>
+ <section class="date"><strong id="welcome">Ассаляму алейкум!</strong><span id="intro">Пусть каждый день будет наполнен баракатом.</span></section>
+ <h2 id="prayerTitle">Время намаза</h2>
+ <section class="prayers">
+  <div class="prayer"><b id="fajr">Фаджр</b><span>—:—</span></div>
+  <div class="prayer"><b id="dhuhr">Зухр</b><span>—:—</span></div>
+  <div class="prayer"><b id="asr">Аср</b><span>—:—</span></div>
+  <div class="prayer"><b id="maghrib">Магриб</b><span>—:—</span></div>
+  <div class="prayer"><b id="isha">Иша</b><span>—:—</span></div>
+  <div class="prayer"><b id="cityLabel">Город</b><span id="city">—</span></div>
+ </section>
+ <h2 id="sectionsTitle">Разделы</h2>
+ <section class="tiles">
+  <button class="tile" onclick="showPanel('quran')"><span class="emoji">📖</span><b id="quranTile">Коран</b><small id="quranSub">Чтение и изучение</small></button>
+  <button class="tile" onclick="showPanel('duas')"><span class="emoji">🤲</span><b id="duasTile">Дуа</b><small id="duasSub">Мольбы</small></button>
+  <button class="tile" onclick="showPanel('adhkar')"><span class="emoji">📿</span><b id="adhkarTile">Азкары</b><small id="adhkarSub">Ежедневные поминания</small></button>
+  <button class="tile" onclick="showPanel('settings')"><span class="emoji">⚙️</span><b id="settingsTile">Настройки</b><small id="settingsSub">Город и язык</small></button>
+ </section>
+ <section class="panel" id="quran"><h2 id="quranHeading">Коран</h2><p id="quranText">Раздел для чтения Корана. Текст и переводы должны быть подключены из проверенного источника с указанием суры и аята.</p><button onclick="closePanels()" id="back1">Назад</button></section>
+ <section class="panel" id="duas"><h2 id="duasHeading">Дуа</h2><p id="duasText">Здесь будут собраны дуа с арабским текстом, переводом и достоверными ссылками на источники.</p><button onclick="closePanels()" id="back2">Назад</button></section>
+ <section class="panel" id="adhkar"><h2 id="adhkarHeading">Азкары</h2><p id="adhkarText">Здесь будут утренние и вечерние азкары с проверенными источниками и счётчиком повторений.</p><button onclick="closePanels()" id="back3">Назад</button></section>
+ <section class="panel" id="settings"><h2 id="settingsHeading">Настройки</h2><label id="cityPrompt" for="cityInput">Ваш город:</label><br><input id="cityInput" placeholder="Например, Амстердам" style="padding:10px;border:1px solid #ccd8d0;border-radius:9px;margin-top:8px"><br><button onclick="saveCity()" id="save">Сохранить</button><p class="note" id="methodNote">Время намаза пока не рассчитывается. Для точных значений нужно подключить надёжный источник и выбрать метод расчёта.</p><button onclick="closePanels()" id="back4">Назад</button></section>
+</main>
+<footer>Muslim Life · Версия для предварительного просмотра</footer>
+<script>
+const translations={
+ru:{tagline:"Твой помощник в повседневной жизни мусульманина",welcome:"Ассаляму алейкум!",intro:"Пусть каждый день будет наполнен баракатом.",prayerTitle:"Время намаза",fajr:"Фаджр",dhuhr:"Зухр",asr:"Аср",maghrib:"Магриб",isha:"Иша",cityLabel:"Город",sectionsTitle:"Разделы",quranTile:"Коран",quranSub:"Чтение и изучение",duasTile:"Дуа",duasSub:"Мольбы",adhkarTile:"Азкары",adhkarSub:"Ежедневные поминания",settingsTile:"Настройки",settingsSub:"Город и язык",quranHeading:"Коран",quranText:"Раздел для чтения Корана. Текст и переводы должны быть подключены из проверенного источника с указанием суры и аята.",duasHeading:"Дуа",duasText:"Здесь будут собраны дуа с арабским текстом, переводом и достоверными ссылками на источники.",adhkarHeading:"Азкары",adhkarText:"Здесь будут утренние и вечерние азкары с проверенными источниками и счётчиком повторений.",settingsHeading:"Настройки",cityPrompt:"Ваш город:",save:"Сохранить",methodNote:"Время намаза пока не рассчитывается. Для точных значений нужно подключить надёжный источник и выбрать метод расчёта.",back:"Назад"},
+en:{tagline:"Your companion in everyday Muslim life",welcome:"Assalamu alaikum!",intro:"May every day be filled with barakah.",prayerTitle:"Prayer times",fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha",cityLabel:"City",sectionsTitle:"Sections",quranTile:"Quran",quranSub:"Read and learn",duasTile:"Duas",duasSub:"Supplications",adhkarTile:"Adhkar",adhkarSub:"Daily remembrance",settingsTile:"Settings",settingsSub:"City and language",quranHeading:"Quran",quranText:"The Quran reader will use a verified source, with surah and ayah references.",duasHeading:"Duas",duasText:"Supplications with Arabic text, translation and reliable source references will appear here.",adhkarHeading:"Adhkar",adhkarText:"Morning and evening adhkar with verified references and a repetition counter will appear here.",settingsHeading:"Settings",cityPrompt:"Your city:",save:"Save",methodNote:"Prayer times are not calculated yet. A reliable data source and calculation method must be connected.",back:"Back"},
+ar:{tagline:"رفيقك في حياة المسلم اليومية",welcome:"السلام عليكم!",intro:"نسأل الله أن يملأ يومك بالبركة.",prayerTitle:"مواقيت الصلاة",fajr:"الفجر",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء",cityLabel:"المدينة",sectionsTitle:"الأقسام",quranTile:"القرآن",quranSub:"قراءة وتعلّم",duasTile:"الأدعية",duasSub:"دعاء",adhkarTile:"الأذكار",adhkarSub:"أذكار يومية",settingsTile:"الإعدادات",settingsSub:"المدينة واللغة",quranHeading:"القرآن",quranText:"سيتم ربط نص القرآن وترجماته بمصدر موثوق مع ذكر السورة والآية.",duasHeading:"الأدعية",duasText:"ستظهر هنا الأدعية بالنص العربي والترجمة ومراجع موثوقة.",adhkarHeading:"الأذكار",adhkarText:"ستظهر هنا أذكار الصباح والمساء مع المراجع الموثوقة وعداد التكرار.",settingsHeading:"الإعدادات",cityPrompt:"مدينتك:",save:"حفظ",methodNote:"لم يتم حساب مواقيت الصلاة بعد. يجب ربط مصدر موثوق واختيار طريقة الحساب.",back:"رجوع"}
+};
+function setLang(){const l=document.getElementById('lang').value,t=translations[l];Object.keys(t).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=t[k]});['back1','back2','back3','back4'].forEach(id=>document.getElementById(id).textContent=t.back);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}
+function showPanel(id){closePanels();document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'})}
+function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'))}
+function saveCity(){const v=document.getElementById('cityInput').value.trim();if(v){document.getElementById('city').textContent=v;closePanels()}}
+document.getElementById('lang').addEventListener('change',setLang);setLang();
+</script>
+</body>
+</html>
