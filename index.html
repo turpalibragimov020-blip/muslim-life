@@ -2,80 +2,102 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#075b45">
 <title>Muslim Life</title>
 <style>
-:root{--green:#075b45;--green2:#0b7659;--gold:#d8b45a;--cream:#f7f8f4;--ink:#18352d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:linear-gradient(135deg,var(--green),var(--green2));color:white;padding:28px 20px 34px;border-radius:0 0 26px 26px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h1{font-size:27px;margin:0;font-weight:750}
-.sub{margin:9px 0 0;color:#e5f1eb;font-size:14px}
-select,button{font:inherit}
-.lang{background:#ffffff20;color:white;border:1px solid #ffffff66;border-radius:10px;padding:8px}
-main{max-width:680px;margin:-14px auto 0;padding:0 16px 30px}
-.date{background:white;border:1px solid #e8eee9;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px #163b2b0b}
-.date strong{display:block;color:var(--green);margin-bottom:5px}
-.prayers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 18px}
-.prayer{background:white;border:1px solid #e8eee9;border-radius:14px;padding:12px 8px;text-align:center}
-.prayer b{display:block;color:var(--green);font-size:14px}
-.prayer span{display:block;font-size:19px;font-weight:700;margin-top:7px}
-h2{font-size:18px;margin:20px 2px 12px}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.tile{border:1px solid #e6ece7;background:white;border-radius:17px;padding:18px 14px;text-align:left;min-height:105px;color:var(--ink);cursor:pointer}
-.tile .emoji{font-size:25px;display:block;margin-bottom:9px}
-.tile b{font-size:15px}
-.tile small{display:block;color:#718079;margin-top:5px}
-.panel{display:none;background:white;border:1px solid #e6ece7;border-radius:17px;padding:18px;margin-top:15px;line-height:1.55}
-.panel.active{display:block}
-.panel button{background:var(--green);color:white;border:0;border-radius:10px;padding:10px 14px;margin-top:10px}
-.note{font-size:13px;color:#68776f}
-footer{text-align:center;color:#839087;font-size:12px;padding:22px}
-@media(min-width:600px){main{padding-left:22px;padding-right:22px}.tiles{grid-template-columns:repeat(4,1fr)}}
+:root{--green:#075b45;--green2:#0b7658;--gold:#d8b45b;--cream:#f7f8f3;--ink:#18352d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(145deg,var(--green),#0b7658);color:white;padding:25px 18px 24px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:25px;font-weight:750;letter-spacing:.2px}.langs button{background:#ffffff20;border:1px solid #ffffff50;color:white;border-radius:9px;padding:7px 8px;margin-left:3px}
+h1{font-size:21px;margin:22px 0 5px}.sub{opacity:.88;font-size:14px}
+main{max-width:680px;margin:auto;padding:16px}
+.panel{background:white;border:1px solid #e8eee8;border-radius:17px;padding:16px;margin:0 0 15px;box-shadow:0 3px 14px #143b2910}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.city{font-weight:700;font-size:17px;flex:1}
+button,select,input{font:inherit}button{cursor:pointer}
+.btn{border:0;border-radius:11px;padding:11px 13px;background:var(--green);color:white;font-weight:650}
+.btn.secondary{background:#edf4ef;color:var(--green);border:1px solid #dce9df}
+.btn.gold{background:var(--gold);color:#25382e}
+input,select{width:100%;padding:12px;border:1px solid #d5e0d8;border-radius:10px;background:white;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+.note{font-size:12px;line-height:1.45;color:#61756b;margin:10px 0 0}
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.time{background:#f1f6f1;border-radius:12px;padding:12px}.time span{display:block;color:#60756b;font-size:13px}.time strong{font-size:22px;color:var(--green);display:block;margin-top:4px}
+.section-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{border:1px solid #e3ebe4;background:white;border-radius:14px;padding:17px 12px;text-align:center;color:var(--green);font-weight:700}
+.hidden{display:none!important}.status{font-size:13px;margin-top:10px;color:#8a5a16}.small{font-size:12px;color:#65776d}
+footer{text-align:center;color:#829188;font-size:12px;padding:8px 18px 25px}
+[dir=rtl] .row{flex-direction:row-reverse}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div><h1>Muslim Life</h1><p class="sub" id="tagline">Твой помощник в повседневной жизни мусульманина</p></div>
- <select class="lang" id="lang" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="ar">AR</option></select></div>
+ <div class="top"><div class="brand">☪ Muslim Life</div><div class="langs"><button onclick="setLang('ru')">RU</button><button onclick="setLang('en')">EN</button><button onclick="setLang('ar')">AR</button></div></div>
+ <h1 id="welcome">Ассаляму алейкум!</h1><div class="sub" id="tagline">Ваш помощник в повседневной исламской жизни</div>
 </header>
 <main>
- <section class="date"><strong id="welcome">Ассаляму алейкум!</strong><span id="intro">Пусть каждый день будет наполнен баракатом.</span></section>
- <h2 id="prayerTitle">Время намаза</h2>
- <section class="prayers">
-  <div class="prayer"><b id="fajr">Фаджр</b><span>—:—</span></div>
-  <div class="prayer"><b id="dhuhr">Зухр</b><span>—:—</span></div>
-  <div class="prayer"><b id="asr">Аср</b><span>—:—</span></div>
-  <div class="prayer"><b id="maghrib">Магриб</b><span>—:—</span></div>
-  <div class="prayer"><b id="isha">Иша</b><span>—:—</span></div>
-  <div class="prayer"><b id="cityLabel">Город</b><span id="city">—</span></div>
+ <section class="panel">
+  <div class="row"><div class="city" id="cityName">Город не выбран</div><button class="btn secondary" id="changeCity" onclick="toggleChooser()">Выбрать город</button></div>
+  <div id="chooser" class="hidden">
+   <label id="searchLabel" for="citySearch">Найти город</label>
+   <div class="row"><input id="citySearch" placeholder="Например, Грозный или London"><button class="btn" onclick="searchCity()" id="searchBtn">Найти</button></div>
+   <div id="cityResults"></div>
+   <div class="row" style="margin-top:10px"><button class="btn secondary" onclick="useLocation()" id="locBtn">Определить местоположение</button></div>
+   <div id="locationStatus" class="note"></div>
+  </div>
  </section>
- <h2 id="sectionsTitle">Разделы</h2>
- <section class="tiles">
-  <button class="tile" onclick="showPanel('quran')"><span class="emoji">📖</span><b id="quranTile">Коран</b><small id="quranSub">Чтение и изучение</small></button>
-  <button class="tile" onclick="showPanel('duas')"><span class="emoji">🤲</span><b id="duasTile">Дуа</b><small id="duasSub">Мольбы</small></button>
-  <button class="tile" onclick="showPanel('adhkar')"><span class="emoji">📿</span><b id="adhkarTile">Азкары</b><small id="adhkarSub">Ежедневные поминания</small></button>
-  <button class="tile" onclick="showPanel('settings')"><span class="emoji">⚙️</span><b id="settingsTile">Настройки</b><small id="settingsSub">Город и язык</small></button>
+ <section class="panel">
+  <div class="row"><strong id="prayerHeading">Время намазов</strong><span class="small" id="today" style="margin-left:auto"></span></div>
+  <div class="times">
+   <div class="time"><span id="fajrLabel">Фаджр</span><strong id="fajr">—:—</strong></div>
+   <div class="time"><span id="sunriseLabel">Восход</span><strong id="sunrise">—:—</strong></div>
+   <div class="time"><span id="dhuhrLabel">Зухр</span><strong id="dhuhr">—:—</strong></div>
+   <div class="time"><span id="asrLabel">Аср</span><strong id="asr">—:—</strong></div>
+   <div class="time"><span id="maghribLabel">Магриб</span><strong id="maghrib">—:—</strong></div>
+   <div class="time"><span id="ishaLabel">Иша</span><strong id="isha">—:—</strong></div>
+  </div>
+  <label for="method" id="methodLabel">Метод расчёта</label>
+  <select id="method" onchange="loadTimes()">
+   <option value="auto">Автоматически — по региону</option>
+   <option value="14">ДУМ России (метод 14)</option>
+   <option value="3">Muslim World League (3)</option>
+   <option value="2">ISNA (2)</option>
+   <option value="1">Карачи (1)</option>
+   <option value="4">Умм аль-Кура, Мекка (4)</option>
+   <option value="13">Diyanet, Турция (13)</option>
+   <option value="12">Франция (12)</option>
+  </select>
+  <label for="school" id="schoolLabel">Расчёт Асра</label>
+  <select id="school" onchange="loadTimes()"><option value="0">Шафии / стандартный</option><option value="1">Ханафи</option></select>
+  <div class="note" id="sourceNote">Источник: AlAdhan. Автоматический режим выбирает ближайший региональный метод, если сервис его определяет. Сверяйте расписание с местной мечетью.</div>
+  <div id="timeStatus" class="status"></div>
  </section>
- <section class="panel" id="quran"><h2 id="quranHeading">Коран</h2><p id="quranText">Раздел для чтения Корана. Текст и переводы должны быть подключены из проверенного источника с указанием суры и аята.</p><button onclick="closePanels()" id="back1">Назад</button></section>
- <section class="panel" id="duas"><h2 id="duasHeading">Дуа</h2><p id="duasText">Здесь будут собраны дуа с арабским текстом, переводом и достоверными ссылками на источники.</p><button onclick="closePanels()" id="back2">Назад</button></section>
- <section class="panel" id="adhkar"><h2 id="adhkarHeading">Азкары</h2><p id="adhkarText">Здесь будут утренние и вечерние азкары с проверенными источниками и счётчиком повторений.</p><button onclick="closePanels()" id="back3">Назад</button></section>
- <section class="panel" id="settings"><h2 id="settingsHeading">Настройки</h2><label id="cityPrompt" for="cityInput">Ваш город:</label><br><input id="cityInput" placeholder="Например, Амстердам" style="padding:10px;border:1px solid #ccd8d0;border-radius:9px;margin-top:8px"><br><button onclick="saveCity()" id="save">Сохранить</button><p class="note" id="methodNote">Время намаза пока не рассчитывается. Для точных значений нужно подключить надёжный источник и выбрать метод расчёта.</p><button onclick="closePanels()" id="back4">Назад</button></section>
+ <section class="section-grid">
+  <div class="tile">📖<br><span id="quran">Коран</span></div>
+  <div class="tile">🤲<br><span id="duas">Дуа</span></div>
+  <div class="tile">📿<br><span id="adhkar">Азкары</span></div>
+  <div class="tile">🕌<br><span id="prayer">Намаз</span></div>
+ </section>
+ <p class="note" id="disclaimer">Разделы Корана, дуа и азкаров будут подключены к проверенным источникам. Тексты пока не добавлены, чтобы не публиковать непроверенные материалы.</p>
 </main>
-<footer>Muslim Life · Версия для предварительного просмотра</footer>
+<footer>Muslim Life · Минимум данных · Геолокация только с вашего разрешения</footer>
 <script>
-const translations={
-ru:{tagline:"Твой помощник в повседневной жизни мусульманина",welcome:"Ассаляму алейкум!",intro:"Пусть каждый день будет наполнен баракатом.",prayerTitle:"Время намаза",fajr:"Фаджр",dhuhr:"Зухр",asr:"Аср",maghrib:"Магриб",isha:"Иша",cityLabel:"Город",sectionsTitle:"Разделы",quranTile:"Коран",quranSub:"Чтение и изучение",duasTile:"Дуа",duasSub:"Мольбы",adhkarTile:"Азкары",adhkarSub:"Ежедневные поминания",settingsTile:"Настройки",settingsSub:"Город и язык",quranHeading:"Коран",quranText:"Раздел для чтения Корана. Текст и переводы должны быть подключены из проверенного источника с указанием суры и аята.",duasHeading:"Дуа",duasText:"Здесь будут собраны дуа с арабским текстом, переводом и достоверными ссылками на источники.",adhkarHeading:"Азкары",adhkarText:"Здесь будут утренние и вечерние азкары с проверенными источниками и счётчиком повторений.",settingsHeading:"Настройки",cityPrompt:"Ваш город:",save:"Сохранить",methodNote:"Время намаза пока не рассчитывается. Для точных значений нужно подключить надёжный источник и выбрать метод расчёта.",back:"Назад"},
-en:{tagline:"Your companion in everyday Muslim life",welcome:"Assalamu alaikum!",intro:"May every day be filled with barakah.",prayerTitle:"Prayer times",fajr:"Fajr",dhuhr:"Dhuhr",asr:"Asr",maghrib:"Maghrib",isha:"Isha",cityLabel:"City",sectionsTitle:"Sections",quranTile:"Quran",quranSub:"Read and learn",duasTile:"Duas",duasSub:"Supplications",adhkarTile:"Adhkar",adhkarSub:"Daily remembrance",settingsTile:"Settings",settingsSub:"City and language",quranHeading:"Quran",quranText:"The Quran reader will use a verified source, with surah and ayah references.",duasHeading:"Duas",duasText:"Supplications with Arabic text, translation and reliable source references will appear here.",adhkarHeading:"Adhkar",adhkarText:"Morning and evening adhkar with verified references and a repetition counter will appear here.",settingsHeading:"Settings",cityPrompt:"Your city:",save:"Save",methodNote:"Prayer times are not calculated yet. A reliable data source and calculation method must be connected.",back:"Back"},
-ar:{tagline:"رفيقك في حياة المسلم اليومية",welcome:"السلام عليكم!",intro:"نسأل الله أن يملأ يومك بالبركة.",prayerTitle:"مواقيت الصلاة",fajr:"الفجر",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء",cityLabel:"المدينة",sectionsTitle:"الأقسام",quranTile:"القرآن",quranSub:"قراءة وتعلّم",duasTile:"الأدعية",duasSub:"دعاء",adhkarTile:"الأذكار",adhkarSub:"أذكار يومية",settingsTile:"الإعدادات",settingsSub:"المدينة واللغة",quranHeading:"القرآن",quranText:"سيتم ربط نص القرآن وترجماته بمصدر موثوق مع ذكر السورة والآية.",duasHeading:"الأدعية",duasText:"ستظهر هنا الأدعية بالنص العربي والترجمة ومراجع موثوقة.",adhkarHeading:"الأذكار",adhkarText:"ستظهر هنا أذكار الصباح والمساء مع المراجع الموثوقة وعداد التكرار.",settingsHeading:"الإعدادات",cityPrompt:"مدينتك:",save:"حفظ",methodNote:"لم يتم حساب مواقيت الصلاة بعد. يجب ربط مصدر موثوق واختيار طريقة الحساب.",back:"رجوع"}
+const $=id=>document.getElementById(id);
+let place=null;
+const words={
+ ru:{welcome:"Ассаляму алейкум!",tagline:"Ваш помощник в повседневной исламской жизни",choose:"Выбрать город",find:"Найти город",search:"Найти",loc:"Определить местоположение",prayers:"Время намазов",method:"Метод расчёта",school:"Расчёт Асра",quran:"Коран",duas:"Дуа",adhkar:"Азкары",prayer:"Намаз",noCity:"Сначала выберите город или определите местоположение.",loading:"Загружаем расписание…",fail:"Не удалось загрузить время. Проверьте интернет и попробуйте ещё раз.",empty:"Город не найден. Уточните название.",permission:"Разрешите доступ к местоположению в Safari или выберите город вручную.",source:"Источник: AlAdhan. Автоматический режим выбирает ближайший региональный метод, если сервис его определяет. Сверяйте расписание с местной мечетью."},
+ en:{welcome:"Assalamu alaikum!",tagline:"Your companion in everyday Muslim life",choose:"Choose city",find:"Find a city",search:"Search",loc:"Use my location",prayers:"Prayer times",method:"Calculation method",school:"Asr calculation",quran:"Quran",duas:"Duas",adhkar:"Adhkar",prayer:"Prayer",noCity:"Choose a city or use your location first.",loading:"Loading prayer times…",fail:"Could not load times. Check your internet connection and try again.",empty:"No city found. Try another spelling.",permission:"Allow location access in Safari or choose a city manually.",source:"Source: AlAdhan. Automatic mode uses the nearest regional method when identified by the service. Please compare with your local mosque."},
+ ar:{welcome:"السلام عليكم",tagline:"رفيقك في الحياة الإسلامية اليومية",choose:"اختر المدينة",find:"ابحث عن مدينة",search:"بحث",loc:"استخدم موقعي",prayers:"مواقيت الصلاة",method:"طريقة الحساب",school:"حساب العصر",quran:"القرآن",duas:"الأدعية",adhkar:"الأذكار",prayer:"الصلاة",noCity:"اختر مدينة أو استخدم موقعك أولاً.",loading:"جارٍ تحميل المواقيت…",fail:"تعذر تحميل المواقيت. تحقق من الإنترنت وحاول مجدداً.",empty:"لم يتم العثور على المدينة.",permission:"اسمح بالوصول إلى الموقع أو اختر المدينة يدوياً.",source:"المصدر: AlAdhan. يرجى مقارنة المواقيت مع المسجد المحلي."}
 };
-function setLang(){const l=document.getElementById('lang').value,t=translations[l];Object.keys(t).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=t[k]});['back1','back2','back3','back4'].forEach(id=>document.getElementById(id).textContent=t.back);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr'}
-function showPanel(id){closePanels();document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'})}
-function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'))}
-function saveCity(){const v=document.getElementById('cityInput').value.trim();if(v){document.getElementById('city').textContent=v;closePanels()}}
-document.getElementById('lang').addEventListener('change',setLang);setLang();
+let lang='ru';
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';const w=words[l];for(const k of ['welcome','tagline','prayers','method','school','quran','duas','adhkar','prayer'])$(k==='prayers'?'prayerHeading':k==='method'?'methodLabel':k==='school'?'schoolLabel':k).textContent=w[k];$('changeCity').textContent=w.choose;$('searchLabel').textContent=w.find;$('searchBtn').textContent=w.search;$('locBtn').textContent=w.loc;$('sourceNote').textContent=w.source}
+function toggleChooser(){$('chooser').classList.toggle('hidden')}
+function showPlace(p){place=p;$('cityName').textContent=[p.name,p.admin1,p.country].filter(Boolean).join(', ');$('chooser').classList.add('hidden');try{localStorage.setItem('muslimLifePlace',JSON.stringify(p))}catch(e){}loadTimes()}
+async function searchCity(){const q=$('citySearch').value.trim();if(q.length<2){$('locationStatus').textContent=words[lang].empty;return}$('locationStatus').textContent=words[lang].loading;try{const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=8&language='+lang+'&format=json';const r=await fetch(u);if(!r.ok)throw Error();const d=await r.json();const results=d.results||[];$('cityResults').innerHTML='';if(!results.length){$('locationStatus').textContent=words[lang].empty;return}results.forEach(p=>{const b=document.createElement('button');b.className='btn secondary';b.style.cssText='display:block;width:100%;text-align:left;margin-top:7px';b.textContent=[p.name,p.admin1,p.country].filter(Boolean).join(', ');b.onclick=()=>showPlace({name:p.name,admin1:p.admin1||'',country:p.country||'',latitude:p.latitude,longitude:p.longitude,timezone:p.timezone||''});$('cityResults').appendChild(b)});$('locationStatus').textContent=''}catch(e){$('locationStatus').textContent=words[lang].fail}}
+async function useLocation(){if(!navigator.geolocation){$('locationStatus').textContent=words[lang].permission;return}$('locationStatus').textContent=words[lang].loading;navigator.geolocation.getCurrentPosition(async pos=>{const p={name:'Моё местоположение',admin1:'',country:'',latitude:pos.coords.latitude,longitude:pos.coords.longitude,timezone:''};try{const u='https://geocoding-api.open-meteo.com/v1/reverse?latitude='+p.latitude+'&longitude='+p.longitude+'&language='+lang+'&format=json';const r=await fetch(u);const d=await r.json();const x=d.results&&d.results[0];if(x){p.name=x.name;p.admin1=x.admin1||'';p.country=x.country||'';p.timezone=x.timezone||''}}catch(e){}showPlace(p)},()=>{$('locationStatus').textContent=words[lang].permission},{enableHighAccuracy:false,timeout:12000})}
+function dateForPlace(){let d=new Date();if(place&&place.timezone){try{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:place.timezone,day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(d);const o={};parts.forEach(x=>o[x.type]=x.value);return `${o.day}-${o.month}-${o.year}`}catch(e){}}return `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`}
+async function loadTimes(){if(!place){$('timeStatus').textContent=words[lang].noCity;return}$('timeStatus').textContent=words[lang].loading;['fajr','sunrise','dhuhr','asr','maghrib','isha'].forEach(k=>$(k).textContent='—:—');const m=$('method').value;let url='https://api.aladhan.com/v1/timings/'+dateForPlace()+'?latitude='+encodeURIComponent(place.latitude)+'&longitude='+encodeURIComponent(place.longitude)+'&school='+$('school').value;if(m!=='auto')url+='&method='+m;try{const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.code!==200||!j.data||!j.data.timings)throw Error('API');const t=j.data.timings;for(const [id,key] of [['fajr','Fajr'],['sunrise','Sunrise'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']])$(id).textContent=(t[key]||'—:—').split(' ')[0];$('today').textContent=j.data.date.readable||'';$('timeStatus').textContent=''}catch(e){$('timeStatus').textContent=words[lang].fail}}
+try{const saved=localStorage.getItem('muslimLifePlace');if(saved){place=JSON.parse(saved);$('cityName').textContent=[place.name,place.admin1,place.country].filter(Boolean).join(', ');loadTimes()}}catch(e){}
+setLang('ru');
 </script>
-</body>
-</html>
+</body></html>
