@@ -1,0 +1,13 @@
+{
+  "id": "/muslim-life/",
+  "name": "Muslim Life",
+  "short_name": "Muslim Life",
+  "description": "Ваш помощник в повседневной исламской жизни",
+  "start_url": "/muslim-life/",
+  "scope": "/muslim-life/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe4",
+  "theme_color": "#123e32",
+  "lang": "ru"
+}
