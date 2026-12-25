@@ -1,301 +1,268 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#075b45">
+<meta name="theme-color" content="#123e32">
 <title>Muslim Life</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
---green:#075b45;
---green2:#0b7658;
---gold:#d8b45b;
---paper:#f6f8f5;
---ink:#18352d;
---muted:#71827b;
---line:#e4ebe5;
---white:#fff;
+--green:#123e32;
+--green2:#1b5945;
+--green3:#28745a;
+--gold:#c7a45a;
+--gold-light:#e7d19a;
+--paper:#f5f0e5;
+--paper2:#fbf8f0;
+--ink:#243a31;
+--muted:#7c8277;
+--line:#e7deca;
+--white:#fffdf8;
+--shadow:0 8px 26px rgba(43,54,39,.07);
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
 margin:0;
-background:var(--paper);
+background:
+radial-gradient(ellipse at 10% 5%,rgba(199,164,90,.09),transparent 30%),
+var(--paper);
 color:var(--ink);
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 header{
-background:var(--green);
-color:white;
-padding:20px 16px 25px;
+position:relative;
+overflow:hidden;
+background:linear-gradient(135deg,#102f27 0%,#174b3a 55%,#23634b 100%);
+color:#fffdf5;
+padding:20px 17px 30px;
+border-bottom:3px solid var(--gold);
 }
+header:before,header:after{
+content:"";
+position:absolute;
+pointer-events:none;
+border:1px solid rgba(231,209,154,.16);
+border-radius:50%;
+}
+header:before{width:260px;height:260px;right:-110px;top:-145px}
+header:after{width:190px;height:190px;right:-75px;top:-110px}
 .top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
+position:relative;z-index:1;
+display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.brand{font-size:21px;font-weight:800}
+.brand{
+display:flex;align-items:center;gap:10px;
+font-size:20px;font-weight:800;letter-spacing:-.5px;
+}
+.brand-mark{
+width:37px;height:37px;border:1px solid var(--gold);
+border-radius:12px;display:grid;place-items:center;
+color:var(--gold-light);background:#ffffff0d;
+}
+.brand-mark svg{width:23px;height:23px}
 .langs{display:flex;gap:5px}
 .langs button{
-background:#ffffff18;
-border:1px solid #ffffff50;
-color:white;
-padding:7px 10px;
-border-radius:8px;
-font-size:12px;
+background:#ffffff0d;border:1px solid #d8c28a66;
+color:#fff9e9;padding:7px 10px;border-radius:9px;
+font-size:11px;font-weight:700;letter-spacing:.5px;
 }
-.langs button:focus{background:var(--gold);color:var(--ink)}
-h1{font-size:24px;margin:24px 0 5px}
-.sub{font-size:13px;opacity:.85}
+.langs button.active{background:var(--gold);color:var(--green)}
+h1{
+position:relative;z-index:1;
+font-size:25px;line-height:1.25;margin:25px 0 6px;
+letter-spacing:-.7px;
+}
+.sub{position:relative;z-index:1;font-size:12px;color:#e5e9df;line-height:1.6}
 .api-status{
-display:inline-block;
-margin-top:12px;
-padding:5px 9px;
-border-radius:20px;
-background:#ffffff18;
-font-size:11px;
+position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;
+margin-top:14px;padding:6px 11px;border-radius:30px;
+border:1px solid #d8c28a55;background:#ffffff0d;
+color:#f2dfad;font-size:10px;letter-spacing:.4px;
 }
-main{
-max-width:760px;
-margin:auto;
-padding:14px;
+.api-status:before{
+content:"";width:6px;height:6px;border-radius:50%;
+background:#b8d5a5;box-shadow:0 0 8px #b8d5a5;
 }
+main{max-width:760px;margin:auto;padding:17px 14px 28px}
 .panel{
-background:white;
-border:1px solid var(--line);
-border-radius:17px;
-padding:16px;
-margin-bottom:13px;
-box-shadow:0 3px 12px #163c2910;
+position:relative;background:var(--white);
+border:1px solid var(--line);border-radius:19px;
+padding:17px;margin-bottom:14px;box-shadow:var(--shadow);
 }
 .hidden{display:none!important}
-.row{
-display:flex;
-align-items:center;
-gap:10px;
+.row{display:flex;align-items:center;gap:10px}
+.note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:10px}
+.dashboard{
+overflow:hidden;color:#fffdf5;border:1px solid #c7a45a77;
+background:
+radial-gradient(circle at 100% 0%,#ffffff12,transparent 35%),
+linear-gradient(145deg,#12382d,#1b5945 65%,#24664d);
+padding:20px;
+box-shadow:0 12px 30px #173f3024;
 }
-.note{
-font-size:12px;
-color:var(--muted);
-line-height:1.5;
-margin-top:10px;
+.dashboard:after{
+content:"";position:absolute;right:-55px;top:80px;
+width:190px;height:190px;border:1px solid #e7d19a25;
+border-radius:50%;pointer-events:none;
 }
+.date-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.date-month{font-size:13px;color:#e9dfc5;font-weight:600}
+.date-number{
+font-size:58px;font-weight:800;line-height:1.05;
+margin-top:5px;letter-spacing:-2px;color:#fffdf5;
+}
+.gregorian-weekday{font-size:12px;color:#e5e5d8;margin-top:5px}
+.hijri-date{
+margin-top:14px;color:var(--gold-light);
+font-family:Amiri,serif;font-size:20px;font-weight:700;
+}
+.dashboard-emblem{
+width:55px;height:55px;display:grid;place-items:center;
+border:1px solid #d8bc7777;border-radius:18px;
+color:var(--gold-light);background:#ffffff0a;
+}
+.dashboard-emblem svg{width:34px;height:34px}
+.city-tools{position:relative;z-index:1;margin-top:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.city-tools .city{color:#f6f1e4;font-size:12px}
+.next-prayer{
+position:relative;z-index:1;margin-top:18px;padding:16px;
+border-radius:15px;background:#071f1a55;
+border:1px solid #d8bc7755;
+}
+.next-label{font-size:11px;color:#e8dfc8}
+.next-name{font-size:21px;font-weight:750;margin-top:5px;color:#fff9e9}
+.countdown{
+font-size:32px;font-weight:800;letter-spacing:1px;margin-top:8px;
+font-variant-numeric:tabular-nums;color:var(--gold-light);
+}
+.next-at{font-size:11px;color:#e7e2d3;margin-top:5px}
+.section-heading{
+display:flex;align-items:center;gap:10px;
+font-size:15px;font-weight:800;color:var(--green);
+}
+.heading-mark{
+width:30px;height:30px;display:grid;place-items:center;
+border-radius:10px;background:#f3ead6;color:#9b7938;
+}
+.heading-mark svg{width:17px;height:17px}
 .times{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:9px;
-margin-top:14px;
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:9px;margin-top:16px;
 }
 .time{
-background:#f2f7f3;
-border:1px solid #e6eee7;
-border-radius:12px;
-padding:13px 10px;
-display:flex;
-flex-direction:column;
-gap:7px;
+position:relative;overflow:hidden;
+background:linear-gradient(145deg,#fbf8f0,#f4efe3);
+border:1px solid #e8dfcb;border-radius:14px;
+padding:13px 12px;display:flex;flex-direction:column;gap:8px;
 }
-.time span{font-size:12px;color:var(--muted)}
-.time strong{font-size:20px;color:var(--green)}
-.status{font-size:12px;color:var(--muted);margin-top:10px}
+.time:after{
+content:"";position:absolute;right:-17px;bottom:-24px;
+width:55px;height:55px;border:1px solid #c7a45a25;border-radius:50%;
+}
+.time span{font-size:11px;color:#7c8277;font-weight:600}
+.time strong{font-size:22px;color:var(--green);font-weight:800}
+.status{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.6}
 .nav{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:8px;
-margin:15px 0;
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px;margin:17px 0 16px;
 }
 .nav button{
-min-height:67px;
-border:1px solid var(--line);
-border-radius:13px;
-background:white;
-color:var(--green);
-font-weight:650;
-font-size:13px;
-line-height:1.6;
-box-shadow:0 2px 8px #163c2908;
+position:relative;overflow:hidden;min-height:105px;
+border:1px solid #e5dac0;border-radius:16px;
+background:linear-gradient(155deg,#fffdf8,#f5efe1);
+color:var(--green);font-weight:700;font-size:12px;
+line-height:1.4;box-shadow:0 4px 13px #2c392b0b;
+display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:8px;padding:12px 5px;
+transition:transform .18s,background .18s,border-color .18s;
 }
+.nav button:active{transform:scale(.97)}
+.nav button:before{
+content:"";position:absolute;inset:5px;
+border:1px solid #c7a45a20;border-radius:12px;pointer-events:none;
+}
+.nav-icon{
+width:43px;height:43px;display:grid;place-items:center;
+color:#a17e3e;background:#f0e7d3;border:1px solid #e2d2ad;
+border-radius:15px 15px 18px 18px;
+}
+.nav-icon svg{width:27px;height:27px;stroke:currentColor}
 .nav button.active{
-background:#d8b45b;
-color:#18352d;
-border-color:#d8b45b;
+background:linear-gradient(145deg,#174a39,#22654b);
+color:#fff8e7;border-color:#c7a45a;
+box-shadow:0 6px 16px #153d3025;
 }
-footer{
-text-align:center;
-color:#83918b;
-font-size:11px;
-padding:15px;
+.nav button.active:before{border-color:#d8bc7755}
+.nav button.active .nav-icon{
+background:#d6bd80;color:#244333;border-color:#f0dfb2;
 }
+footer{text-align:center;color:#8b897d;font-size:10px;padding:18px 12px 25px}
 [dir="rtl"] .row{flex-direction:row-reverse}
-.dashboard{
-background:linear-gradient(145deg,#075b45,#0b7658);
-color:white;
-border:0;
-overflow:hidden;
-}
-.date-top{
-display:flex;
-justify-content:space-between;
-align-items:flex-start;
-gap:12px;
-}
-.date-month{font-size:15px;opacity:.9;font-weight:600}
-.date-number{font-size:54px;font-weight:800;line-height:1.1;margin-top:5px}
-.gregorian-weekday{font-size:13px;opacity:.85;margin-top:4px}
-.hijri-date{margin-top:12px;color:#f3d98e;font-size:14px;font-weight:650}
-.city-tools{margin-top:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.city-tools .city{color:white;font-size:13px}
-.next-prayer{
-margin-top:19px;
-padding:15px;
-border-radius:14px;
-background:#ffffff16;
-border:1px solid #ffffff35;
-}
-.next-label{font-size:12px;opacity:.85}
-.next-name{font-size:20px;font-weight:750;margin-top:4px}
-.countdown{
-font-size:31px;
-font-weight:800;
-letter-spacing:1px;
-margin-top:7px;
-font-variant-numeric:tabular-nums;
-}
-.next-at{font-size:12px;opacity:.85;margin-top:4px}
-.settings-title{font-size:18px;font-weight:750;color:var(--green)}
-.settings-description{font-size:13px;color:#71827b;line-height:1.5}
+[dir="rtl"] .city-result{text-align:right}
+[dir="rtl"] .quran-translation{text-align:right}
+.settings-title{font-size:18px;font-weight:800;color:var(--green)}
+.settings-description{font-size:12px;color:var(--muted);line-height:1.6;margin-top:5px}
 .city-result{
-display:block;
-width:100%;
-text-align:left;
-margin-top:7px;
-background:#edf4ef;
-color:var(--green);
-border:1px solid #dce9df;
-border-radius:10px;
-padding:12px;
+display:block;width:100%;text-align:left;margin-top:7px;
+background:#f5f0e5;color:var(--green);
+border:1px solid #e5dac0;border-radius:11px;padding:12px;
 }
 .btn{
-border:0;
-border-radius:10px;
-background:var(--green);
-color:white;
-padding:11px 15px;
-font-weight:650;
+border:1px solid #c7a45a;border-radius:11px;
+background:linear-gradient(135deg,#174a39,#23644c);
+color:#fff8e8;padding:11px 15px;font-size:12px;font-weight:700;
 }
-.btn.secondary{
-background:#edf4ef;
-color:var(--green);
-border:1px solid #dce9df;
-}
-label{
-display:block;
-font-size:13px;
-font-weight:650;
-margin:15px 0 7px;
-}
+.btn.secondary{background:#f5f0e5;color:var(--green);border:1px solid #e2d5b8}
+label{display:block;font-size:12px;font-weight:700;color:var(--green);margin:16px 0 7px}
 input,select{
-width:100%;
-padding:12px;
-border:1px solid #dce6dd;
-border-radius:10px;
-background:white;
-color:var(--ink);
+width:100%;padding:12px;border:1px solid #e2d9c6;
+border-radius:11px;background:#fffdf8;color:var(--ink);outline:none;
 }
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c7a45a1c}
 #sectionTitle{
-display:block;
-font-size:19px;
-font-weight:750;
-color:var(--green);
-margin-bottom:12px;
+display:block;font-size:19px;font-weight:800;color:var(--green);
+margin-bottom:10px;
 }
-.quran-toolbar{
-display:flex;
-flex-direction:column;
-gap:10px;
-margin:12px 0;
-}
-.quran-toolbar select{font-size:14px}
-.quran-actions{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-margin-top:14px;
-}
+#sectionPanel{min-height:125px}
+.quran-toolbar{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.quran-toolbar select{font-size:13px}
+.quran-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
 .quran-actions button{
-border:0;
-border-radius:10px;
-padding:10px 14px;
-background:var(--green);
-color:white;
-font-weight:650;
+border:1px solid #c7a45a;border-radius:10px;padding:10px 13px;
+background:var(--green);color:#fff8e8;font-size:12px;font-weight:700;
 }
-.quran-actions button:disabled{
-opacity:.35;
-cursor:not-allowed;
-}
-.quran-page-info{
-font-size:12px;
-color:var(--muted);
-text-align:center;
-}
-.ayah{
-border-bottom:1px solid var(--line);
-padding:17px 0;
-}
+.quran-actions button:disabled{opacity:.35;cursor:not-allowed}
+.quran-page-info{font-size:11px;color:var(--muted);text-align:center}
+.ayah{border-bottom:1px solid #e9e1d0;padding:19px 0}
 .ayah:last-child{border-bottom:0}
 .ayah-number{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-width:27px;
-height:27px;
-border-radius:50%;
-background:#edf4ef;
-color:var(--green);
-font-size:12px;
-font-weight:700;
-margin-bottom:12px;
+display:inline-flex;align-items:center;justify-content:center;
+width:29px;height:29px;border-radius:50%;
+background:#f0e7d3;border:1px solid #e1d0a8;
+color:#8e713a;font-size:11px;font-weight:800;margin-bottom:13px;
 }
 .quran-arabic{
-font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;
-font-size:27px;
-line-height:2.05;
-text-align:right;
-direction:rtl;
-color:#173b30;
-overflow-wrap:anywhere;
+font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;
+font-size:29px;line-height:2.1;text-align:right;direction:rtl;
+color:#173b30;overflow-wrap:anywhere;
 }
-.quran-translation{
-font-size:14px;
-line-height:1.8;
-color:#53665d;
-margin-top:12px;
-text-align:left;
-}
-.quran-arabic .ham_wasl{color:#999}
-.quran-arabic .slnt{color:#999}
-.quran-arabic .madda_normal,
-.quran-arabic .madda_permissible,
-.quran-arabic .madda_necessary{color:#1685a5}
-.quran-arabic .ghunnah,
-.quran-arabic .ikhfa,
-.quran-arabic .idgham_ghunnah{color:#15965b}
+.quran-translation{font-size:13px;line-height:1.9;color:#58665d;margin-top:13px;text-align:left}
+.quran-arabic .ham_wasl,.quran-arabic .slnt{color:#999}
+.quran-arabic .madda_normal,.quran-arabic .madda_permissible,.quran-arabic .madda_necessary{color:#1685a5}
+.quran-arabic .ghunnah,.quran-arabic .ikhfa,.quran-arabic .idgham_ghunnah{color:#15965b}
 .quran-arabic .iqlab{color:#b47a18}
 .quran-arabic .qalqalah{color:#bd5b40}
 .quran-error{
-background:#fff5e8;
-border:1px solid #f0dfc7;
-border-radius:10px;
-padding:12px;
-color:#805b25;
-font-size:13px;
-line-height:1.5;
+background:#fbf3e5;border:1px solid #e8d7b6;border-radius:11px;
+padding:13px;color:#805b25;font-size:12px;line-height:1.6;
 }
 @media(min-width:520px){
 .times{grid-template-columns:repeat(3,1fr)}
@@ -308,11 +275,19 @@ line-height:1.5;
 <body>
 <header>
 <div class="top">
-<div class="brand">☪ Muslim Life</div>
+<div class="brand">
+<span class="brand-mark">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M12 2.8a8.8 8.8 0 1 0 8.8 8.8A7.1 7.1 0 0 1 12 2.8Z"/>
+<path d="m17.5 2 .5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5.5-1.5Z"/>
+</svg>
+</span>
+Muslim Life
+</div>
 <div class="langs">
-<button onclick="setLang('ru')">RU</button>
-<button onclick="setLang('en')">EN</button>
-<button onclick="setLang('ar')">AR</button>
+<button type="button" data-lang="ru" onclick="setLang('ru')">RU</button>
+<button type="button" data-lang="en" onclick="setLang('en')">EN</button>
+<button type="button" data-lang="ar" onclick="setLang('ar')">AR</button>
 </div>
 </div>
 <h1 id="welcome">Ассаляму алейкум!</h1>
@@ -329,7 +304,13 @@ line-height:1.5;
 <div class="gregorian-weekday" id="dateWeekday">—</div>
 <div class="hijri-date" id="hijriDate">—</div>
 </div>
-<div style="font-size:34px">☪</div>
+<div class="dashboard-emblem">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+<path d="M24 5a17 17 0 1 0 17 17A13.5 13.5 0 0 1 24 5Z"/>
+<path d="m36 5 1.2 3.2L40.5 9.5l-3.3 1.2L36 14l-1.2-3.3-3.3-1.2 3.3-1.3L36 5Z"/>
+<path d="M9 39h30M13 35h22"/>
+</svg>
+</div>
 </div>
 <div class="city-tools">
 <div class="city" id="cityName">Определяем ваш город…</div>
@@ -344,8 +325,15 @@ line-height:1.5;
 
 <section class="panel">
 <div class="row">
+<div class="section-heading">
+<span class="heading-mark">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+</svg>
+</span>
 <strong id="prayerHeading">Время намазов</strong>
-<span id="today" class="note" style="margin-left:auto"></span>
+</div>
+<span id="today" class="note" style="margin-left:auto;margin-top:0"></span>
 </div>
 <div class="times">
 <div class="time"><span id="fajrLabel">Фаджр</span><strong id="fajr">—:—</strong></div>
@@ -360,37 +348,92 @@ line-height:1.5;
 </section>
 
 <div class="nav">
-<button type="button" data-section="Коран">📖<br>Коран</button>
-<button type="button" data-section="Дуа">🤲<br>Дуа</button>
-<button type="button" data-section="Азкары">📿<br>Азкары</button>
-<button type="button" data-section="Календарь Хиджри">🗓<br>Календарь</button>
-<button type="button" data-section="Кибла">🧭<br>Кибла</button>
-<button type="button" data-section="Настройки">⚙️<br>Настройки</button>
+<button type="button" data-section="Коран">
+<span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3.5 5.5c3.4-1.5 6.2-.8 8.5 1.3v13c-2.3-2.1-5.1-2.8-8.5-1.3z"/>
+<path d="M20.5 5.5c-3.4-1.5-6.2-.8-8.5 1.3v13c2.3-2.1 5.1-2.8 8.5-1.3z"/>
+<path d="M6.5 9h3M6.5 12h3M14.5 9h3M14.5 12h3"/>
+</svg>
+</span>
+<span data-i18n="navQuran">Коран</span>
+</button>
+<button type="button" data-section="Дуа">
+<span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 20v-6M12 14c-1.5-4-4.5-6.5-7.5-6.5C4.5 12 6.5 16 12 17"/>
+<path d="M12 14c1.5-4 4.5-6.5 7.5-6.5.1 4.5-1.9 8.5-7.5 9.5"/>
+<path d="M8 4 9 6M16 4l-1 2"/>
+</svg>
+</span>
+<span data-i18n="navDua">Дуа</span>
+</button>
+<button type="button" data-section="Азкары">
+<span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+<path d="M12 3a8 8 0 1 0 8 8 8 8 0 0 0-8-8Z"/>
+<path d="M12 1v2M12 19v4M7 5l-1.5-1.5M18.5 18.5 20 20"/>
+<circle cx="12" cy="11" r="2.2"/>
+<path d="M12 13.2v2.5"/>
+</svg>
+</span>
+<span data-i18n="navAdhkar">Азкары</span>
+</button>
+<button type="button" data-section="Календарь Хиджри">
+<span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round">
+<rect x="3.5" y="5" width="17" height="16" rx="2.5"/>
+<path d="M7.5 3v4M16.5 3v4M4 9h16"/>
+<path d="M12 12a3.5 3.5 0 1 0 3.5 3.5A2.8 2.8 0 0 1 12 12Z"/>
+</svg>
+</span>
+<span data-i18n="navCalendar">Календарь</span>
+</button>
+<button type="button" data-section="Кибла">
+<span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linejoin="round">
+<path d="m12 2 9 5v10l-9 5-9-5V7z"/>
+<path d="m12 2 0 20M3 7l18 10M21 7 3 17"/>
+<path d="m12 7 2.2 5-2.2 5-2.2-5z"/>
+</svg>
+</span>
+<span data-i18n="navQibla">Кибла</span>
+</button>
+<button type="button" data-section="Настройки">
+<span class="nav-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round">
+<circle cx="12" cy="12" r="3"/>
+<path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z"/>
+</svg>
+</span>
+<span data-i18n="navSettings">Настройки</span>
+</button>
 </div>
 
 <section class="panel hidden" id="settingsPanel">
 <div class="settings-title" id="settingsTitle">Настройки</div>
-<div class="settings-description">Настройте город и расписание намазов.</div>
-<label for="citySearch">Мой город</label>
+<div class="settings-description" id="settingsDescription">Настройте город и расписание намазов.</div>
+
+<label for="citySearch" id="cityLabel">Мой город</label>
 <div class="row">
 <div class="city" id="settingsCityName">Город не выбран</div>
-<button class="btn secondary" type="button" onclick="toggleCityChooser()">Изменить</button>
+<button class="btn secondary" type="button" onclick="toggleCityChooser()" id="changeCityButton">Изменить</button>
 </div>
+
 <div id="cityChooser" class="hidden">
-<label for="citySearch">Найти город</label>
+<label for="citySearch" id="searchCityLabel">Найти город</label>
 <input id="citySearch" placeholder="Например, Грозный или London">
-<button class="btn" type="button" onclick="searchCity()" style="margin-top:8px">Найти</button>
+<button class="btn" type="button" onclick="searchCity()" style="margin-top:8px" id="searchButton">Найти</button>
 <div id="cityResults"></div>
-<button class="btn secondary" type="button" onclick="useLocation()" style="margin-top:10px;width:100%">Определить местоположение</button>
+<button class="btn secondary" type="button" onclick="useLocation()" style="margin-top:10px;width:100%" id="locationButton">Определить местоположение</button>
 <div id="locationStatus" class="note"></div>
 </div>
-<div class="note">Сначала используются доступные расписания. Если подходящее официальное расписание недоступно, используется расчётный источник с отдельной пометкой.</div>
+<div class="note" id="settingsNote">Сначала используются доступные расписания. Если подходящее официальное расписание недоступно, используется расчётный источник с отдельной пометкой.</div>
 </section>
 
 <section class="panel hidden" id="sectionPanel">
 <strong id="sectionTitle"></strong>
 <div class="note" id="sectionNote"></div>
-
 <div id="quranArea" class="hidden">
 <div class="quran-toolbar">
 <select id="chapterSelect" aria-label="Выберите суру">
@@ -408,25 +451,35 @@ line-height:1.5;
 </section>
 </main>
 
-<footer>Muslim Life · Минимум данных · Геолокация только с вашего разрешения</footer>
+<footer id="footerText">Muslim Life · Минимум данных · Геолокация только с вашего разрешения</footer>
 
 <script>
+"use strict";
+
 const $=id=>document.getElementById(id);
 
 const ASSOLAT="https://assolat.ru";
 const IQAMAH="https://api.iqamah.net/v1";
 const ALADHAN="https://api.aladhan.com/v1";
-
 const QURAN_API="https://muslim-life-api.turpalibragimov020.workers.dev/api/v1/quran";
 const KULIEV_ID=45;
 
-let place=null,lang="ru",todayTimings=null,tomorrowTimings=null,sourceInfo=null,clock=null,sequence=0;
+const STORAGE_KEY="muslimLifePlace";
+const LANG_KEY="muslimLifeLanguage";
 
+let place=null;
+let lang="ru";
+let todayTimings=null;
+let tomorrowTimings=null;
+let sourceInfo=null;
+let clock=null;
+let sequence=0;
 let quranChapters=[];
 let quranPage=1;
 let quranTotalPages=1;
 let quranChapter=1;
 let quranLoading=false;
+let quranLoaded=false;
 
 const prayerKeys=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
 
@@ -449,48 +502,161 @@ at:"Время намаза:",
 choose:"Выберите город",
 permission:"Разрешите геолокацию или выберите город вручную.",
 empty:"Город не найден.",
-settings:"Настройки"
+settings:"Настройки",
+navQuran:"Коран",navDua:"Дуа",navAdhkar:"Азкары",
+navCalendar:"Календарь",navQibla:"Кибла",navSettings:"Настройки",
+settingsDescription:"Настройте город и расписание намазов.",
+cityLabel:"Мой город",change:"Изменить",searchCity:"Найти город",
+search:"Найти",location:"Определить местоположение",
+settingsNote:"Для Чеченской Республики приложение старается получить официальное расписание ДУМ ЧР. В других регионах используется доступный источник с указанием его типа.",
+footer:"Muslim Life · Минимум данных · Геолокация только с вашего разрешения",
+quranTitle:"Священный Коран",
+quranDescription:"Арабский текст с таджвидом и перевод смыслов Эльмира Кулиева.",
+quranLoading:"Загружаем список 114 сур…",
+chooseSurah:"Выберите суру для чтения.",
+versesLoading:"Загружаем аяты…",
+translation:"Перевод смыслов Эльмира Кулиева",
+prev:"← Назад",nextPage:"Далее →",
+page:"Страница",of:"из",
+surah:"Сура",
+verses:"аятов",
+translationUnavailable:"Перевод этого аята пока недоступен.",
+quranError:"Не удалось загрузить аяты. Попробуйте выбрать суру ещё раз или обновить страницу.",
+chaptersError:"Не удалось загрузить список сур. Проверьте интернет-соединение и попробуйте открыть раздел ещё раз.",
+duaNote:"Раздел дуа будет добавлен после проверки источников.",
+adhkarNote:"Раздел азкаров будет добавлен после проверки источников.",
+calendarNote:"Исламский календарь будет добавлен следующим этапом.",
+qiblaNote:"Раздел Киблы будет добавлен следующим этапом.",
+official:"Официальное расписание",
+iqamah:"Источник: Prayer times by Iqamah. Сверяйте расписание с местной мечетью.",
+aladhan:"Источник: AlAdhan. Это расчётное расписание, оно может отличаться от расписания местной мечети.",
+notSubstituted:"Расписание не загружено. Время не подменялось случайными значениями.",
+geoLoading:"Определяем ваше местоположение…",
+geoDenied:"Не удалось получить местоположение. Разрешите доступ в настройках браузера или выберите город вручную.",
+geoUnsupported:"Этот браузер не поддерживает геолокацию. Выберите город вручную.",
+citySearchError:"Не удалось найти город. Проверьте интернет-соединение.",
+noOfficialCity:"Город не найден в списке городов Assolat. Выберите точное название города или проверьте его вручную.",
+noOfficialDate:"Официальное расписание ДУМ ЧР для этого города или даты пока не найдено."
 },
 en:{
 welcome:"Assalamu alaikum!",
 tagline:"Your companion in everyday Muslim life",
-prayers:"Prayer times",
-next:"Next prayer",
+prayers:"Prayer times",next:"Next prayer",
 loading:"Loading timetable…",
 fail:"Could not load prayer times. Check your connection or try another city.",
-noCity:"Choose a city in settings.",
-at:"Prayer time:",
-choose:"Choose a city",
-permission:"Allow location or choose a city manually.",
-empty:"City not found.",
-settings:"Settings"
+noCity:"Choose a city in settings.",at:"Prayer time:",
+choose:"Choose a city",permission:"Allow location access or choose a city manually.",
+empty:"City not found.",settings:"Settings",
+navQuran:"Qur’an",navDua:"Dua",navAdhkar:"Adhkar",
+navCalendar:"Calendar",navQibla:"Qibla",navSettings:"Settings",
+settingsDescription:"Set your city and prayer time preferences.",
+cityLabel:"My city",change:"Change",searchCity:"Find a city",
+search:"Search",location:"Use my location",
+settingsNote:"For the Chechen Republic, the app attempts to use the official DUM CR timetable. Other regions use an available source, clearly identified.",
+footer:"Muslim Life · Minimal data · Location only with your permission",
+quranTitle:"The Holy Qur’an",
+quranDescription:"Arabic text with tajweed and the meaning translation by Elmir Kuliev.",
+quranLoading:"Loading the 114 surahs…",
+chooseSurah:"Choose a surah to read.",
+versesLoading:"Loading verses…",
+translation:"Meaning translation by Elmir Kuliev",
+prev:"← Previous",nextPage:"Next →",
+page:"Page",of:"of",
+surah:"Surah",verses:"verses",
+translationUnavailable:"Translation is not available for this verse yet.",
+quranError:"Could not load verses. Select the surah again or refresh the page.",
+chaptersError:"Could not load the surah list. Check your internet connection and try again.",
+duaNote:"The dua section will be added after its sources have been verified.",
+adhkarNote:"The adhkar section will be added after its sources have been verified.",
+calendarNote:"The Islamic calendar will be added in a later update.",
+qiblaNote:"The Qibla section will be added in a later update.",
+official:"Official timetable",
+iqamah:"Source: Prayer times by Iqamah. Please compare with your local mosque.",
+aladhan:"Source: AlAdhan. These are calculated times and may differ from your local mosque.",
+notSubstituted:"Timetable unavailable. No guessed times have been displayed.",
+geoLoading:"Finding your location…",
+geoDenied:"Could not get your location. Allow location access in your browser settings or choose a city manually.",
+geoUnsupported:"This browser does not support geolocation. Choose a city manually.",
+citySearchError:"Could not search for the city. Check your internet connection.",
+noOfficialCity:"This city was not found in the Assolat city list. Choose the exact city name or check it manually.",
+noOfficialDate:"The official DUM CR timetable for this city or date was not found."
 },
 ar:{
 welcome:"السلام عليكم",
 tagline:"رفيقك في الحياة الإسلامية اليومية",
-prayers:"مواقيت الصلاة",
-next:"الصلاة القادمة",
+prayers:"مواقيت الصلاة",next:"الصلاة القادمة",
 loading:"جارٍ تحميل المواقيت…",
 fail:"تعذر تحميل المواقيت. تحقق من الإنترنت أو اختر مدينة أخرى.",
-noCity:"اختر مدينة من الإعدادات.",
-at:"وقت الصلاة:",
-choose:"اختر المدينة",
-permission:"اسمح بالموقع أو اختر المدينة يدوياً.",
-empty:"لم يتم العثور على المدينة.",
-settings:"الإعدادات"
+noCity:"اختر مدينة من الإعدادات.",at:"وقت الصلاة:",
+choose:"اختر المدينة",permission:"اسمح بالوصول إلى الموقع أو اختر مدينة يدوياً.",
+empty:"لم يتم العثور على المدينة.",settings:"الإعدادات",
+navQuran:"القرآن",navDua:"الدعاء",navAdhkar:"الأذكار",
+navCalendar:"التقويم",navQibla:"القبلة",navSettings:"الإعدادات",
+settingsDescription:"اضبط مدينتك ومواقيت الصلاة.",
+cityLabel:"مدينتي",change:"تغيير",searchCity:"ابحث عن مدينة",
+search:"بحث",location:"تحديد موقعي",
+settingsNote:"في جمهورية الشيشان يحاول التطبيق استخدام الجدول الرسمي للإدارة الدينية. وفي المناطق الأخرى يستخدم مصدراً متاحاً مع توضيح نوعه.",
+footer:"Muslim Life · بيانات محدودة · الموقع بإذنك فقط",
+quranTitle:"القرآن الكريم",
+quranDescription:"النص العربي مع التجويد وترجمة معاني إلمير كولييف.",
+quranLoading:"جارٍ تحميل السور الـ 114…",
+chooseSurah:"اختر سورة للقراءة.",
+versesLoading:"جارٍ تحميل الآيات…",
+translation:"ترجمة معاني إلمير كولييف",
+prev:"السابق ←",nextPage:"التالي →",
+page:"صفحة",of:"من",
+surah:"سورة",verses:"آيات",
+translationUnavailable:"الترجمة غير متاحة لهذه الآية حالياً.",
+quranError:"تعذر تحميل الآيات. اختر السورة مرة أخرى أو حدّث الصفحة.",
+chaptersError:"تعذر تحميل قائمة السور. تحقق من الإنترنت وحاول مرة أخرى.",
+duaNote:"سيتم إضافة قسم الأدعية بعد التحقق من المصادر.",
+adhkarNote:"سيتم إضافة قسم الأذكار بعد التحقق من المصادر.",
+calendarNote:"ستتم إضافة التقويم الإسلامي في تحديث لاحق.",
+qiblaNote:"سيتم إضافة قسم القبلة في تحديث لاحق.",
+official:"الجدول الرسمي",
+iqamah:"المصدر: Iqamah. يرجى مقارنة المواقيت مع المسجد المحلي.",
+aladhan:"المصدر: AlAdhan. هذه مواقيت محسوبة وقد تختلف عن المسجد المحلي.",
+notSubstituted:"المواقيت غير متاحة. لم يتم عرض أوقات تقديرية.",
+geoLoading:"جارٍ تحديد موقعك…",
+geoDenied:"تعذر تحديد موقعك. اسمح بالوصول إلى الموقع أو اختر مدينة يدوياً.",
+geoUnsupported:"المتصفح لا يدعم تحديد الموقع. اختر مدينة يدوياً.",
+citySearchError:"تعذر البحث عن المدينة. تحقق من اتصال الإنترنت.",
+noOfficialCity:"لم يتم العثور على المدينة في قائمة Assolat. اختر الاسم الدقيق للمدينة.",
+noOfficialDate:"لم يتم العثور على جدول رسمي لهذه المدينة أو لهذا التاريخ."
 }
 };
 
-function setLang(v){
-lang=v;
-document.documentElement.lang=v;
-document.documentElement.dir=v==="ar"?"rtl":"ltr";
+function setLang(value){
+if(!["ru","en","ar"].includes(value))return;
+lang=value;
+try{localStorage.setItem(LANG_KEY,value)}catch(e){}
 
-$("welcome").textContent=words[v].welcome;
-$("tagline").textContent=words[v].tagline;
-$("prayerHeading").textContent=words[v].prayers;
-$("nextLabel").textContent=words[v].next;
-$("settingsTitle").textContent=words[v].settings;
+document.documentElement.lang=value;
+document.documentElement.dir=value==="ar"?"rtl":"ltr";
+
+$("welcome").textContent=words[value].welcome;
+$("tagline").textContent=words[value].tagline;
+$("prayerHeading").textContent=words[value].prayers;
+$("nextLabel").textContent=words[value].next;
+$("settingsTitle").textContent=words[value].settings;
+$("settingsDescription").textContent=words[value].settingsDescription;
+$("cityLabel").textContent=words[value].cityLabel;
+$("changeCityButton").textContent=words[value].change;
+$("searchCityLabel").textContent=words[value].searchCity;
+$("searchButton").textContent=words[value].search;
+$("locationButton").textContent=words[value].location;
+$("settingsNote").textContent=words[value].settingsNote;
+$("footerText").textContent=words[value].footer;
+$("citySearch").placeholder=value==="ru"?"Например, Грозный или London":value==="en"?"For example, London or Grozny":"مثال: لندن أو غروزني";
+
+document.querySelectorAll("[data-lang]").forEach(b=>{
+b.classList.toggle("active",b.dataset.lang===value);
+});
+
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+const key=el.dataset.i18n;
+if(words[value][key])el.textContent=words[value][key];
+});
 
 const labels={
 fajr:["Фаджр","Fajr","الفجر"],
@@ -501,16 +667,19 @@ maghrib:["Магриб","Maghrib","المغرب"],
 isha:["Иша","Isha","العشاء"]
 };
 
-Object.entries(labels).forEach(([id,a])=>{
-$(id+"Label").textContent=a[["ru","en","ar"].indexOf(v)];
+Object.entries(labels).forEach(([id,array])=>{
+$(id+"Label").textContent=array[["ru","en","ar"].indexOf(value)];
 });
+
+$("quranPrev").textContent=words[value].prev;
+$("quranNext").textContent=words[value].nextPage;
 
 updateDate();
 updateNext();
 }
 
 function updateCity(){
-const n=place?[place.name,place.admin1,place.country].filter(Boolean).join(", "):"Город не выбран";
+const n=place?[place.name,place.admin1,place.country].filter(Boolean).join(", "):words[lang].choose;
 $("cityName").textContent=n;
 $("settingsCityName").textContent=n;
 }
@@ -519,20 +688,39 @@ function toggleCityChooser(){
 $("cityChooser").classList.toggle("hidden");
 }
 
+function validPlace(p){
+return p&&typeof p.name==="string"&&
+Number.isFinite(Number(p.latitude))&&
+Number.isFinite(Number(p.longitude))&&
+Math.abs(Number(p.latitude))<=90&&
+Math.abs(Number(p.longitude))<=180;
+}
+
 function savePlace(p){
+if(!validPlace(p)){
+$("locationStatus").textContent=words[lang].empty;
+return;
+}
+
 place={
 name:p.name,
 admin1:p.admin1||"",
 country:p.country||"",
 countryCode:(p.countryCode||"").toUpperCase(),
-latitude:+p.latitude,
-longitude:+p.longitude,
+latitude:Number(p.latitude),
+longitude:Number(p.longitude),
 timezone:p.timezone||""
 };
 
-localStorage.setItem("muslimLifePlace",JSON.stringify(place));
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(place));
+}catch(e){
+console.warn("Could not save city:",e);
+}
+
 updateCity();
 $("cityChooser").classList.add("hidden");
+$("locationStatus").textContent="";
 updateDate();
 loadTimes();
 }
@@ -549,24 +737,28 @@ $("locationStatus").textContent=words[lang].loading;
 $("cityResults").innerHTML="";
 
 try{
-const u="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=8&language="+lang+"&format=json";
-const r=await fetch(u);
+const url="https://geocoding-api.open-meteo.com/v1/search?name="+
+encodeURIComponent(q)+"&count=8&language="+lang+"&format=json";
 
-if(!r.ok)throw Error("Geocoding HTTP "+r.status);
+const response=await fetch(url);
 
-const d=await r.json();
+if(!response.ok)throw Error("Geocoding HTTP "+response.status);
 
-if(!d.results?.length){
+const data=await response.json();
+
+if(!Array.isArray(data.results)||!data.results.length){
 $("locationStatus").textContent=words[lang].empty;
 return;
 }
 
-d.results.forEach(p=>{
-const b=document.createElement("button");
-b.className="city-result";
-b.textContent=[p.name,p.admin1,p.country].filter(Boolean).join(", ");
+data.results.forEach(p=>{
+const button=document.createElement("button");
+button.type="button";
+button.className="city-result";
+button.textContent=[p.name,p.admin1,p.country].filter(Boolean).join(", ");
 
-b.onclick=()=>savePlace({
+button.addEventListener("click",()=>{
+savePlace({
 name:p.name,
 admin1:p.admin1,
 country:p.country,
@@ -575,61 +767,90 @@ latitude:p.latitude,
 longitude:p.longitude,
 timezone:p.timezone
 });
+});
 
-$("cityResults").appendChild(b);
+$("cityResults").appendChild(button);
 });
 
 $("locationStatus").textContent="";
-}catch(e){
-console.error("City search:",e);
-$("locationStatus").textContent=words[lang].fail;
+}catch(error){
+console.error("City search:",error);
+$("locationStatus").textContent=words[lang].citySearchError;
 }
+}
+
+async function reverseGeocode(lat,lon){
+const url="https://geocoding-api.open-meteo.com/v1/reverse?latitude="+
+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lon)+
+"&language="+lang+"&format=json";
+
+const response=await fetch(url);
+
+if(!response.ok)throw Error("Reverse geocoding HTTP "+response.status);
+
+const data=await response.json();
+const p=data.results&&data.results[0];
+
+if(!p)throw Error("Location name not found");
+
+return{
+name:p.name||p.city||p.admin2||p.admin1||"My location",
+admin1:p.admin1||p.admin2||"",
+country:p.country||"",
+countryCode:p.country_code||"",
+latitude:lat,
+longitude:lon,
+timezone:p.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone
+};
 }
 
 function useLocation(){
 if(!navigator.geolocation){
-$("locationStatus").textContent=words[lang].permission;
+$("locationStatus").textContent=words[lang].geoUnsupported;
+$("timeStatus").textContent=words[lang].geoUnsupported;
 return;
 }
 
-$("locationStatus").textContent=words[lang].loading;
+$("locationStatus").textContent=words[lang].geoLoading;
+$("timeStatus").textContent=words[lang].geoLoading;
 
-navigator.geolocation.getCurrentPosition(async pos=>{
-const lat=pos.coords.latitude,lon=pos.coords.longitude;
-
-try{
-const r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+lat+"&lon="+lon);
-const d=await r.json(),a=d.address||{};
+navigator.geolocation.getCurrentPosition(async position=>{
+const lat=position.coords.latitude;
+const lon=position.coords.longitude;
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+try{
+const found=await reverseGeocode(lat,lon);
+found.timezone=found.timezone||tz;
+savePlace(found);
+$("timeStatus").textContent="";
+}catch(error){
+console.warn("Reverse geocoding:",error);
 savePlace({
-name:a.city||a.town||a.village||a.municipality||"Моё местоположение",
-admin1:a.state||"",
-country:a.country||"",
-countryCode:a.country_code,
+name:lang==="ru"?"Моё местоположение":lang==="ar"?"موقعي":"My location",
 latitude:lat,
 longitude:lon,
 timezone:tz
 });
-}catch(e){
-savePlace({
-name:"Моё местоположение",
-latitude:lat,
-longitude:lon,
-timezone:Intl.DateTimeFormat().resolvedOptions().timeZone
-});
 }
-},()=>{
-$("locationStatus").textContent=words[lang].permission;
-},{timeout:15000});
+},error=>{
+console.warn("Geolocation:",error);
+const message=error.code===1?words[lang].geoDenied:words[lang].geoDenied;
+$("locationStatus").textContent=message;
+$("timeStatus").textContent=message;
+},{
+enableHighAccuracy:false,
+timeout:15000,
+maximumAge:300000
+});
 }
 
 function zone(){
-return place?.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone;
+return place?.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
 }
 
 function parts(date=new Date()){
-const p=new Intl.DateTimeFormat("en-GB",{
+const formatted=new Intl.DateTimeFormat("en-GB",{
 timeZone:zone(),
 year:"numeric",
 month:"2-digit",
@@ -638,140 +859,218 @@ hour:"2-digit",
 minute:"2-digit",
 second:"2-digit",
 hourCycle:"h23"
-}).formatToParts(date),o={};
+}).formatToParts(date);
 
-p.forEach(x=>o[x.type]=x.value);
+const result={};
+formatted.forEach(item=>result[item.type]=item.value);
 
 return{
-year:+o.year,
-month:+o.month,
-day:+o.day
+year:Number(result.year),
+month:Number(result.month),
+day:Number(result.day)
 };
 }
 
 function dateParts(offset=0){
 const p=parts();
-const d=new Date(Date.UTC(p.year,p.month-1,p.day+offset));
+const date=new Date(Date.UTC(p.year,p.month-1,p.day+offset));
 
 return{
-year:d.getUTCFullYear(),
-month:d.getUTCMonth()+1,
-day:d.getUTCDate()
+year:date.getUTCFullYear(),
+month:date.getUTCMonth()+1,
+day:date.getUTCDate()
 };
 }
 
 function iso(offset=0){
 const d=dateParts(offset);
-
 return d.year+"-"+String(d.month).padStart(2,"0")+"-"+String(d.day).padStart(2,"0");
 }
 
 function updateDate(){
 const now=new Date();
-const loc=lang==="ru"?"ru-RU":lang==="ar"?"ar":"en-GB";
+const locale=lang==="ru"?"ru-RU":lang==="ar"?"ar":"en-GB";
 
-$("dateMonth").textContent=new Intl.DateTimeFormat(loc,{
+try{
+$("dateMonth").textContent=new Intl.DateTimeFormat(locale,{
 timeZone:zone(),month:"long",year:"numeric"
 }).format(now);
 
-$("dateNumber").textContent=new Intl.DateTimeFormat(loc,{
+$("dateNumber").textContent=new Intl.DateTimeFormat(locale,{
 timeZone:zone(),day:"numeric"
 }).format(now);
 
-$("dateWeekday").textContent=new Intl.DateTimeFormat(loc,{
+$("dateWeekday").textContent=new Intl.DateTimeFormat(locale,{
 timeZone:zone(),weekday:"long"
 }).format(now);
 
-try{
-$("hijriDate").textContent=new Intl.DateTimeFormat(
-lang==="ar"?"ar-SA-u-ca-islamic-umalqura":
+const hijriLocale=lang==="ar"?"ar-SA-u-ca-islamic-umalqura":
 lang==="ru"?"ru-RU-u-ca-islamic-umalqura":
-"en-GB-u-ca-islamic-umalqura",
-{
-timeZone:zone(),
-day:"numeric",
-month:"long",
-year:"numeric"
+"en-GB-u-ca-islamic-umalqura";
+
+$("hijriDate").textContent=new Intl.DateTimeFormat(hijriLocale,{
+timeZone:zone(),day:"numeric",month:"long",year:"numeric"
+}).format(now);
+}catch(error){
+console.warn("Date formatting:",error);
 }
-).format(now);
-}catch(e){}
-}
-
-function clean(v){
-if(v===null||v===undefined)return null;
-
-const m=String(v).match(/(\d{1,2}):(\d{2})/);
-
-return m?String(m[1]).padStart(2,"0")+":"+m[2]:null;
 }
 
-function normalizeDay(d){
-const t={
-Fajr:clean(d.fajr??d.Fajr),
-Sunrise:clean(d.sunrise??d.Sunrise),
-Dhuhr:clean(d.dhuhr??d.Dhuhr),
-Asr:clean(d.asr??d.Asr),
-Maghrib:clean(d.maghrib??d.Maghrib),
-Isha:clean(d.isha??d.Isha)
+function clean(value){
+if(value===null||value===undefined)return null;
+const match=String(value).match(/(\d{1,2}):(\d{2})/);
+if(!match)return null;
+
+const hour=Number(match[1]);
+const minute=Number(match[2]);
+
+if(hour>23||minute>59)return null;
+
+return String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0");
+}
+
+function normalizeDay(data){
+const timings={
+Fajr:clean(data.fajr??data.Fajr),
+Sunrise:clean(data.sunrise??data.Sunrise),
+Dhuhr:clean(data.dhuhr??data.Dhuhr),
+Asr:clean(data.asr??data.Asr),
+Maghrib:clean(data.maghrib??data.Maghrib),
+Isha:clean(data.isha??data.Isha)
 };
 
-if(!t.Fajr||!t.Dhuhr||!t.Asr||!t.Maghrib||!t.Isha){
-throw Error("Неполное расписание");
+if(!timings.Fajr||!timings.Dhuhr||!timings.Asr||!timings.Maghrib||!timings.Isha){
+throw Error("Incomplete prayer timetable");
 }
 
-return t;
+return timings;
 }
 
-function normalize(s){
-return String(s||"").toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9]/g,"");
+function normalize(value){
+return String(value||"").toLowerCase()
+.replace(/ё/g,"е")
+.replace(/[^a-zа-я0-9]/g,"");
 }
 
-function chechnya(){
-return place.countryCode==="RU"&&(/чеч|chech/i.test(place.admin1));
+function isChechnya(){
+if(!place||place.countryCode!=="RU")return false;
+
+const region=normalize(place.admin1);
+return region.includes("чеч")||region.includes("chech");
+}
+
+function getAssolatCityName(city){
+return city?.name||city?.title||city?.city||city?.label||"";
+}
+
+function getAssolatSlug(city){
+return city?.slug||city?.city_slug||city?.id||"";
 }
 
 async function assolatCities(){
-const r=await fetch(ASSOLAT+"/api/cities");
+const response=await fetch(ASSOLAT+"/api/cities");
 
-if(!r.ok)throw Error("Assolat cities unavailable");
+if(!response.ok)throw Error("Assolat cities unavailable");
 
-const d=await r.json();
+const data=await response.json();
+const cities=Array.isArray(data)?data:data.cities||data.data||[];
 
-return d.cities||[];
+if(!Array.isArray(cities)||!cities.length){
+throw Error("Assolat returned an empty city list");
+}
+
+return cities;
 }
 
 async function fetchAssolat(offset){
-if(!chechnya())return null;
+if(!isChechnya())return null;
 
 const cities=await assolatCities();
-const n=normalize(place.name);
+const targetName=normalize(place.name);
 
-let city=cities.find(c=>normalize(c.name)===n);
+let city=cities.find(item=>normalize(getAssolatCityName(item))===targetName);
 
-if(!city)city=cities.find(c=>c.slug==="grozny");
+/* Допускаем только точное совпадение названия.
+   Автоматической подмены на Грозный больше нет. */
 
-if(!city)throw Error("Город не найден в базе ДУМ ЧР");
+if(!city){
+const aliases={
+"цоюрт":["tsotsi-yurt","tsotsinyurt","tsotsi_yurt"],
+"цоцинюрт":["tsotsi-yurt","tsotsinyurt","tsotsi_yurt"],
+"цоцоюрт":["tsotsi-yurt","tsotsinyurt","tsotsi_yurt"],
+"грозный":["grozny"],
+"гудермес":["gudermes"],
+"шали":["shali"],
+"ачхоймартан":["achkhoy","achkhoy-martan"],
+"урусмартан":["urus_martan","urus-martan"],
+"наурская":["naursky","naurskiy"]
+};
 
-const d=dateParts(offset),target=iso(offset);
+const aliasesForCity=aliases[targetName]||[];
 
-const r=await fetch(
-ASSOLAT+"/api/namaz/"+d.year+"/"+d.month+"?city="+encodeURIComponent(city.slug)
+city=cities.find(item=>{
+const slug=String(getAssolatSlug(item)).toLowerCase();
+return aliasesForCity.includes(slug);
+});
+}
+
+if(!city){
+const error=new Error(words[lang].noOfficialCity);
+error.code="ASSOLAT_CITY_NOT_FOUND";
+throw error;
+}
+
+const d=dateParts(offset);
+const target=iso(offset);
+
+const url=ASSOLAT+"/api/namaz/"+d.year+"/"+d.month+
+"?city="+encodeURIComponent(getAssolatSlug(city));
+
+const response=await fetch(url);
+
+if(!response.ok){
+const error=new Error(words[lang].noOfficialDate);
+error.code="ASSOLAT_DATE_NOT_FOUND";
+throw error;
+}
+
+const body=await response.json();
+const records=Array.isArray(body)?body:
+Array.isArray(body.data)?body.data:
+Array.isArray(body.days)?body.days:[];
+
+function dateMatches(value){
+if(!value)return false;
+const s=String(value).trim();
+
+if(s.slice(0,10)===target)return true;
+
+const match=s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+if(match){
+return Number(match[1])===d.day&&
+Number(match[2])===d.month&&
+Number(match[3])===d.year;
+}
+return false;
+}
+
+const record=records.find(item=>
+dateMatches(item.date||item.day||item.datetime)
 );
 
-if(!r.ok)throw Error("Нет официального расписания ДУМ ЧР на эту дату");
-
-const body=await r.json();
-
-const record=(body.data||[]).find(x=>String(x.date).slice(0,10)===target);
-
-if(!record)throw Error("Нет записи ДУМ ЧР на нужную дату");
+if(!record){
+const error=new Error(words[lang].noOfficialDate);
+error.code="ASSOLAT_DATE_NOT_FOUND";
+throw error;
+}
 
 return{
 timings:normalizeDay(record),
 date:target,
-source:"ДУМ Чеченской Республики · Assolat · "+city.name,
+source:"ДУМ Чеченской Республики · Assolat · "+getAssolatCityName(city),
 timezone:"Europe/Moscow",
-official:true
+official:true,
+provider:"Assolat"
 };
 }
 
@@ -782,7 +1081,7 @@ function walk(value,key=""){
 if(!value||typeof value!=="object")return;
 
 if(Array.isArray(value)){
-value.forEach(v=>walk(v));
+value.forEach(item=>walk(item));
 return;
 }
 
@@ -792,13 +1091,13 @@ if(String(dateValue).slice(0,10)===target){
 candidates.push(value);
 }
 
-Object.entries(value).forEach(([k,v])=>walk(v,k));
+Object.entries(value).forEach(([name,item])=>walk(item,name));
 }
 
 walk(data);
 
-return candidates.find(x=>
-x.fajr||x.Fajr||x.times||x.adhan||x.azaan||x.prayers
+return candidates.find(item=>
+item.fajr||item.Fajr||item.times||item.adhan||item.azaan||item.prayers
 )||candidates[0]||null;
 }
 
@@ -806,26 +1105,19 @@ function extractPrayerObject(record){
 if(!record)return null;
 
 const possible=[
-record,
-record.times,
-record.timings,
-record.adhan,
-record.azaan,
-record.prayers,
-record.azan,
-record.calculated
-].filter(x=>x&&typeof x==="object"&&!Array.isArray(x));
+record,record.times,record.timings,record.adhan,
+record.azaan,record.prayers,record.azan,record.calculated
+].filter(item=>item&&typeof item==="object"&&!Array.isArray(item));
 
 for(const item of possible){
-const keys=Object.keys(item).map(k=>k.toLowerCase());
+const keys=Object.keys(item).map(key=>key.toLowerCase());
 
-if(keys.some(k=>[
+if(keys.some(key=>[
 "fajr","sunrise","dhuhr","asr","maghrib","isha"
-].includes(k))){
+].includes(key))){
 return item;
 }
 }
-
 return null;
 }
 
@@ -834,22 +1126,23 @@ const target=iso(offset);
 const d=dateParts(offset);
 const month=String(d.month).padStart(2,"0");
 
-const url=IQAMAH+"/times/"+place.latitude+","+place.longitude+"/"+d.year+"-"+month+".json";
+const url=IQAMAH+"/times/"+place.latitude+","+place.longitude+
+"/"+d.year+"-"+month+".json";
 
-const r=await fetch(url);
+const response=await fetch(url);
 
-if(!r.ok)throw Error("Iqamah HTTP "+r.status);
+if(!response.ok)throw Error("Iqamah HTTP "+response.status);
 
-const data=await r.json();
+const data=await response.json();
 const record=findIqamahRecord(data,target);
 
-if(!record)throw Error("Iqamah не вернул запись на "+target);
+if(!record)throw Error("Iqamah did not return this date");
 
 const prayerData=extractPrayerObject(record);
 
-if(!prayerData)throw Error("Неизвестный формат ответа Iqamah");
+if(!prayerData)throw Error("Unknown Iqamah response format");
 
-const t={
+const timings={
 Fajr:clean(prayerData.fajr??prayerData.Fajr),
 Sunrise:clean(prayerData.sunrise??prayerData.Sunrise),
 Dhuhr:clean(prayerData.dhuhr??prayerData.Dhuhr),
@@ -858,11 +1151,11 @@ Maghrib:clean(prayerData.maghrib??prayerData.Maghrib),
 Isha:clean(prayerData.isha??prayerData.Isha)
 };
 
-if(!t.Fajr||!t.Dhuhr||!t.Asr||!t.Maghrib||!t.Isha){
-throw Error("Iqamah вернул неполные времена");
+if(!timings.Fajr||!timings.Dhuhr||!timings.Asr||!timings.Maghrib||!timings.Isha){
+throw Error("Iqamah returned incomplete times");
 }
 
-const apiZone=
+const apiTimezone=
 data.location?.timezone||
 data.location?.tz||
 data.timezone||
@@ -872,10 +1165,10 @@ place.timezone||
 zone();
 
 return{
-timings:t,
+timings,
 date:target,
 source:"Prayer times by Iqamah",
-timezone:apiZone,
+timezone:apiTimezone,
 official:false,
 provider:"Iqamah"
 };
@@ -883,7 +1176,6 @@ provider:"Iqamah"
 
 async function fetchAlAdhan(offset){
 const d=dateParts(offset);
-
 const date=String(d.day).padStart(2,"0")+"-"+
 String(d.month).padStart(2,"0")+"-"+d.year;
 
@@ -895,21 +1187,19 @@ school:"0"
 
 if(place.timezone)params.set("timezonestring",place.timezone);
 
-const url=ALADHAN+"/timings/"+date+"?"+params.toString();
+const response=await fetch(ALADHAN+"/timings/"+date+"?"+params.toString());
 
-const r=await fetch(url);
+if(!response.ok)throw Error("AlAdhan HTTP "+response.status);
 
-if(!r.ok)throw Error("AlAdhan HTTP "+r.status);
-
-const body=await r.json();
+const body=await response.json();
 
 if(body.code!==200||!body.data?.timings){
-throw Error("AlAdhan не вернул расписание");
+throw Error("AlAdhan did not return prayer times");
 }
 
 const raw=body.data.timings;
 
-const t={
+const timings={
 Fajr:clean(raw.Fajr),
 Sunrise:clean(raw.Sunrise),
 Dhuhr:clean(raw.Dhuhr),
@@ -918,14 +1208,14 @@ Maghrib:clean(raw.Maghrib),
 Isha:clean(raw.Isha)
 };
 
-if(!t.Fajr||!t.Dhuhr||!t.Asr||!t.Maghrib||!t.Isha){
-throw Error("AlAdhan вернул неполные времена");
+if(!timings.Fajr||!timings.Dhuhr||!timings.Asr||!timings.Maghrib||!timings.Isha){
+throw Error("AlAdhan returned incomplete times");
 }
 
 return{
-timings:t,
+timings,
 date:targetDate(d),
-source:"AlAdhan · расчётное расписание",
+source:"AlAdhan",
 timezone:body.data.meta?.timezone||place.timezone||zone(),
 official:false,
 provider:"AlAdhan"
@@ -936,53 +1226,53 @@ function targetDate(d){
 return d.year+"-"+String(d.month).padStart(2,"0")+"-"+String(d.day).padStart(2,"0");
 }
 
-async function fetchData(offset){
-if(chechnya()){
+async function fetchData(offset,preferredProvider=null){
+if(isChechnya()){
 return await fetchAssolat(offset);
 }
 
+if(preferredProvider==="Iqamah")return await fetchIqamah(offset);
+if(preferredProvider==="AlAdhan")return await fetchAlAdhan(offset);
+
 try{
 return await fetchIqamah(offset);
-}catch(iqamahError){
-console.warn("Iqamah недоступен, пробуем AlAdhan:",iqamahError);
-}
-
+}catch(error){
+console.warn("Iqamah unavailable; trying AlAdhan:",error);
 return await fetchAlAdhan(offset);
 }
-
-function wallEpoch(y,m,d,h,min,z){
-let g=Date.UTC(y,m-1,d,h,min);
-
-for(let i=0;i<3;i++){
-const p=new Intl.DateTimeFormat("en-GB",{
-timeZone:z,
-year:"numeric",
-month:"2-digit",
-day:"2-digit",
-hour:"2-digit",
-minute:"2-digit",
-hourCycle:"h23"
-}).formatToParts(new Date(g)),o={};
-
-p.forEach(x=>o[x.type]=+x.value);
-
-g+=Date.UTC(y,m-1,d,h,min)-
-Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute);
 }
 
-return g;
+function wallEpoch(year,month,day,hour,minute,timeZone){
+let guess=Date.UTC(year,month-1,day,hour,minute);
+
+for(let i=0;i<4;i++){
+const formatted=new Intl.DateTimeFormat("en-GB",{
+timeZone,
+year:"numeric",month:"2-digit",day:"2-digit",
+hour:"2-digit",minute:"2-digit",hourCycle:"h23"
+}).formatToParts(new Date(guess));
+
+const p={};
+formatted.forEach(item=>p[item.type]=Number(item.value));
+
+const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);
+const desired=Date.UTC(year,month-1,day,hour,minute);
+
+guess+=desired-represented;
+}
+
+return guess;
 }
 
 function epoch(key,offset,data){
-const t=clean(data?.[key]);
+const value=clean(data?.[key]);
+if(!value)return null;
 
-if(!t)return null;
-
-const [h,m]=t.split(":").map(Number);
+const [hour,minute]=value.split(":").map(Number);
 const d=dateParts(offset);
 
 return wallEpoch(
-d.year,d.month,d.day,h,m,
+d.year,d.month,d.day,hour,minute,
 sourceInfo?.timezone||zone()
 );
 }
@@ -998,59 +1288,50 @@ return;
 const now=Date.now();
 let next=null;
 
-for(const k of prayerKeys){
-const e=epoch(k,0,todayTimings);
-
-if(e&&e>now){
-next={key:k,e};
+for(const key of prayerKeys){
+const time=epoch(key,0,todayTimings);
+if(time&&time>now){
+next={key,time};
 break;
 }
 }
 
 if(!next&&tomorrowTimings){
-const e=epoch("Fajr",1,tomorrowTimings);
-
-if(e&&e>now)next={key:"Fajr",e};
+const time=epoch("Fajr",1,tomorrowTimings);
+if(time&&time>now)next={key:"Fajr",time};
 }
 
 if(!next){
 $("nextName").textContent="—";
 $("countdown").textContent="--:--:--";
+$("nextAt").textContent="";
 return;
 }
 
-let s=Math.floor((next.e-now)/1000);
+const seconds=Math.max(0,Math.floor((next.time-now)/1000));
 
 $("nextName").textContent=names[lang][next.key];
-
 $("countdown").textContent=[
-Math.floor(s/3600),
-Math.floor(s%3600/60),
-s%60
-].map(x=>String(x).padStart(2,"0")).join(":");
+Math.floor(seconds/3600),
+Math.floor(seconds%3600/60),
+seconds%60
+].map(value=>String(value).padStart(2,"0")).join(":");
 
 $("nextAt").textContent=words[lang].at+" "+
 new Intl.DateTimeFormat(
 lang==="ru"?"ru-RU":lang==="ar"?"ar":"en-GB",
-{
-timeZone:sourceInfo?.timezone||zone(),
-hour:"2-digit",
-minute:"2-digit",
-hourCycle:"h23"
-}
-).format(new Date(next.e));
+{timeZone:sourceInfo?.timezone||zone(),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}
+).format(new Date(next.time));
 }
 
 function updateSource(info){
 if(info.official){
-$("sourceNote").textContent=
-"Официальное расписание: "+info.source+". Часовой пояс: Москва UTC+3.";
+$("sourceNote").textContent=words[lang].official+": "+info.source+
+". "+(lang==="ru"?"Часовой пояс: Москва (UTC+3).":lang==="en"?"Time zone: Moscow (UTC+3).":"التوقيت: موسكو (UTC+3).");
 }else if(info.provider==="Iqamah"){
-$("sourceNote").innerHTML=
-'Источник: <a href="https://iqamah.org" target="_blank" rel="noopener">Prayer times by Iqamah</a>. Проверьте соответствие расписания местной мечети.';
+$("sourceNote").textContent=words[lang].iqamah;
 }else{
-$("sourceNote").textContent=
-"Источник: AlAdhan. Расчётное расписание по координатам; оно может отличаться от расписания местной мечети.";
+$("sourceNote").textContent=words[lang].aladhan;
 }
 }
 
@@ -1060,69 +1341,69 @@ $("timeStatus").textContent=words[lang].noCity;
 return;
 }
 
-const id=++sequence;
+const requestId=++sequence;
 
 $("timeStatus").textContent=words[lang].loading;
+$("sourceNote").textContent="";
+$("today").textContent="";
 
-["fajr","sunrise","dhuhr","asr","maghrib","isha"].forEach(x=>{
-$(x).textContent="—:—";
+["fajr","sunrise","dhuhr","asr","maghrib","isha"].forEach(id=>{
+$(id).textContent="—:—";
 });
 
 todayTimings=null;
 tomorrowTimings=null;
-
+sourceInfo=null;
 updateNext();
 
 try{
-const a=await fetchData(0);
+const today=await fetchData(0);
 
-if(id!==sequence)return;
+if(requestId!==sequence)return;
 
-const b=await fetchData(1);
+const tomorrow=await fetchData(1,today.provider);
 
-if(id!==sequence)return;
+if(requestId!==sequence)return;
 
-todayTimings=a.timings;
-tomorrowTimings=b.timings;
-sourceInfo=a;
+if(today.provider!==tomorrow.provider){
+throw Error("Prayer time sources do not match");
+}
+
+todayTimings=today.timings;
+tomorrowTimings=tomorrow.timings;
+sourceInfo=today;
 
 const map=[
-["fajr","Fajr"],
-["sunrise","Sunrise"],
-["dhuhr","Dhuhr"],
-["asr","Asr"],
-["maghrib","Maghrib"],
-["isha","Isha"]
+["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],
+["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]
 ];
 
-map.forEach(([id,k])=>{
-$(id).textContent=a.timings[k]||"—:—";
+map.forEach(([id,key])=>{
+$(id).textContent=today.timings[key]||"—:—";
 });
 
-$("today").textContent=a.date;
-
-updateSource(a);
-
+$("today").textContent=today.date;
+updateSource(today);
 $("timeStatus").textContent="";
-
 updateNext();
 
-}catch(e){
-if(id!==sequence)return;
+}catch(error){
+if(requestId!==sequence)return;
 
-$("timeStatus").textContent=words[lang].fail;
-
-$("sourceNote").textContent=
-"Расписание не загружено. Время не подменялось случайными значениями.";
-
-console.error("Prayer timetable error:",e);
+console.error("Prayer timetable error:",error);
 
 todayTimings=null;
 tomorrowTimings=null;
+sourceInfo=null;
 
+$("timeStatus").textContent=
+error.code==="ASSOLAT_CITY_NOT_FOUND"?words[lang].noOfficialCity:
+error.code==="ASSOLAT_DATE_NOT_FOUND"?words[lang].noOfficialDate:
+words[lang].fail;
+
+$("sourceNote").textContent=words[lang].notSubstituted;
 updateNext();
 }
-
 }
 
 /* ---------------- КОРАН ---------------- */
@@ -1139,57 +1420,54 @@ function chapterName(ch){
 return ch.name_simple||
 ch.translated_name?.name||
 ch.name||
-("Сура "+ch.id);
+(words[lang].surah+" "+ch.id);
 }
 
 async function loadQuranChapters(){
-$("quranStatus").textContent="Загружаем список 114 сур…";
+$("quranStatus").textContent=words[lang].quranLoading;
 $("quranVerses").innerHTML="";
+$("chapterSelect").innerHTML="";
 
 try{
-const r=await fetch(QURAN_API+"/chapters");
+const response=await fetch(QURAN_API+"/chapters");
 
-if(!r.ok)throw Error("HTTP "+r.status);
+if(!response.ok)throw Error("Quran chapters HTTP "+response.status);
 
-const data=await r.json();
-
+const data=await response.json();
 quranChapters=getChapterList(data);
 
 if(!quranChapters.length){
-throw Error("Список сур не найден в ответе сервера");
+throw Error("Surah list missing");
 }
 
 const select=$("chapterSelect");
 select.innerHTML="";
 
-quranChapters.forEach(ch=>{
+quranChapters.forEach(chapter=>{
 const option=document.createElement("option");
-option.value=ch.id;
+option.value=chapter.id;
 
-const arabic=ch.name_arabic?" · "+ch.name_arabic:"";
-const count=ch.verses_count?" · "+ch.verses_count+" аятов":"";
+const arabic=chapter.name_arabic?" · "+chapter.name_arabic:"";
+const count=chapter.verses_count?" · "+chapter.verses_count+" "+words[lang].verses:"";
 
-option.textContent=ch.id+". "+chapterName(ch)+arabic+count;
-
+option.textContent=chapter.id+". "+chapterName(chapter)+arabic+count;
 select.appendChild(option);
 });
 
 select.value="1";
 quranChapter=1;
 quranPage=1;
+quranLoaded=true;
 
-$("quranStatus").textContent="Выберите суру для чтения.";
-
+$("quranStatus").textContent=words[lang].chooseSurah;
 await loadQuranVerses();
 
-}catch(e){
+}catch(error){
 quranLoaded=false;
-console.error("Quran chapters:",e);
-
+console.error("Quran chapters:",error);
 $("quranStatus").textContent="";
-
 $("quranVerses").innerHTML=
-'<div class="quran-error">Не удалось загрузить список сур. Проверьте интернет-соединение и попробуйте открыть раздел ещё раз.</div>';
+'<div class="quran-error">'+words[lang].chaptersError+'</div>';
 }
 }
 
@@ -1210,17 +1488,17 @@ if(node.nodeType!==Node.ELEMENT_NODE)return;
 const tag=node.tagName.toLowerCase();
 
 if(tag==="tajweed"||tag==="span"){
-const el=document.createElement(tag);
+const element=document.createElement(tag);
 
-const cls=(node.getAttribute("class")||"")
+const className=(node.getAttribute("class")||"")
 .split(/\s+/)
-.filter(x=>/^[a-zA-Z0-9_-]+$/.test(x))
+.filter(value=>/^[a-zA-Z0-9_-]+$/.test(value))
 .join(" ");
 
-if(cls)el.className=cls;
+if(className)element.className=className;
 
-node.childNodes.forEach(child=>copySafe(child,el));
-parent.appendChild(el);
+node.childNodes.forEach(child=>copySafe(child,element));
+parent.appendChild(element);
 return;
 }
 
@@ -1228,14 +1506,13 @@ node.childNodes.forEach(child=>copySafe(child,parent));
 }
 
 source.childNodes.forEach(node=>copySafe(node,output));
-
 return output;
 }
 
-function verseNumber(v){
-return v.verse_number||
-v.verse_key?.split(":")[1]||
-v.id||
+function verseNumber(verse){
+return verse.verse_number||
+verse.verse_key?.split(":")[1]||
+verse.id||
 "";
 }
 
@@ -1255,12 +1532,10 @@ data?.data?.pagination||
 
 async function loadQuranVerses(){
 if(quranLoading)return;
-
 quranLoading=true;
 
-$("quranStatus").textContent="Загружаем аяты…";
+$("quranStatus").textContent=words[lang].versesLoading;
 $("quranVerses").innerHTML="";
-
 $("quranPrev").disabled=true;
 $("quranNext").disabled=true;
 
@@ -1272,80 +1547,73 @@ page:String(quranPage),
 per_page:"50"
 });
 
-const r=await fetch(QURAN_API+"/verses?"+params.toString());
+const response=await fetch(QURAN_API+"/verses?"+params.toString());
 
-if(!r.ok)throw Error("HTTP "+r.status);
+if(!response.ok)throw Error("Quran verses HTTP "+response.status);
 
-const data=await r.json();
+const data=await response.json();
 const verses=getVerses(data);
 
-if(!verses.length){
-throw Error("Аяты не найдены в ответе сервера");
-}
+if(!verses.length)throw Error("Verses missing");
 
 const pagination=getPagination(data);
-
 quranPage=Number(pagination.current_page||quranPage);
 quranTotalPages=Number(pagination.total_pages||1);
 
 const fragment=document.createDocumentFragment();
 
-verses.forEach(v=>{
+verses.forEach(verse=>{
 const article=document.createElement("article");
 article.className="ayah";
 
 const number=document.createElement("div");
 number.className="ayah-number";
-number.textContent=verseNumber(v);
+number.textContent=verseNumber(verse);
 
 const arabic=document.createElement("div");
 arabic.className="quran-arabic";
 
-if(v.text_uthmani_tajweed){
-arabic.appendChild(safeTajweed(v.text_uthmani_tajweed));
+if(verse.text_uthmani_tajweed){
+arabic.appendChild(safeTajweed(verse.text_uthmani_tajweed));
 }else{
-arabic.textContent=v.text_uthmani||v.text||"";
+arabic.textContent=verse.text_uthmani||verse.text||"";
 }
 
 const translation=document.createElement("div");
 translation.className="quran-translation";
 
-const translations=Array.isArray(v.translations)?v.translations:[];
-const selected=translations.find(t=>Number(t.resource_id)===KULIEV_ID)||translations[0];
+const translations=Array.isArray(verse.translations)?verse.translations:[];
+const selected=translations.find(item=>Number(item.resource_id)===KULIEV_ID)||translations[0];
 
 translation.textContent=selected?
 String(selected.text||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").trim():
-"Перевод этого аята пока недоступен.";
+words[lang].translationUnavailable;
 
 article.appendChild(number);
 article.appendChild(arabic);
 article.appendChild(translation);
-
 fragment.appendChild(article);
 });
 
 $("quranVerses").appendChild(fragment);
 
-const ch=quranChapters.find(x=>Number(x.id)===Number(quranChapter));
+const chapter=quranChapters.find(item=>Number(item.id)===Number(quranChapter));
 
 $("quranStatus").textContent=
-(ch?chapterName(ch):"Сура "+quranChapter)+
-" · Перевод смыслов Эльмира Кулиева";
+(chapter?chapterName(chapter):words[lang].surah+" "+quranChapter)+
+" · "+words[lang].translation;
 
 $("quranPageInfo").textContent=
-"Страница "+quranPage+" из "+quranTotalPages;
+words[lang].page+" "+quranPage+" "+words[lang].of+" "+quranTotalPages;
 
 $("quranPrev").disabled=quranPage<=1;
 $("quranNext").disabled=quranPage>=quranTotalPages;
 
-}catch(e){
-console.error("Quran verses:",e);
-
+}catch(error){
+console.error("Quran verses:",error);
 $("quranStatus").textContent="";
-
 $("quranVerses").innerHTML=
-'<div class="quran-error">Не удалось загрузить аяты. Попробуйте выбрать суру ещё раз или обновить страницу.</div>';
-
+'<div class="quran-error">'+words[lang].quranError+'</div>';
 $("quranPageInfo").textContent="";
 }finally{
 quranLoading=false;
@@ -1369,70 +1637,86 @@ quranPage=1;
 loadQuranVerses();
 });
 
-let quranLoaded=false;
+/* ---------------- МЕНЮ ---------------- */
 
-document.querySelectorAll("[data-section]").forEach(b=>{
-b.onclick=()=>{
-const s=b.dataset.section;
-const settings=s==="Настройки";
-const isQuran=s==="Коран";
+const sectionNotes={
+"Дуа":"duaNote",
+"Азкары":"adhkarNote",
+"Календарь Хиджри":"calendarNote",
+"Кибла":"qiblaNote"
+};
 
-document.querySelectorAll("[data-section]").forEach(x=>{
-x.classList.toggle("active",x===b);
+document.querySelectorAll("[data-section]").forEach(button=>{
+button.addEventListener("click",()=>{
+const section=button.dataset.section;
+const settings=section==="Настройки";
+const isQuran=section==="Коран";
+
+document.querySelectorAll("[data-section]").forEach(item=>{
+item.classList.toggle("active",item===button);
 });
 
 $("settingsPanel").classList.toggle("hidden",!settings);
 $("sectionPanel").classList.toggle("hidden",settings);
 $("quranArea").classList.toggle("hidden",!isQuran);
 
-if(isQuran){
-$("sectionTitle").textContent="Священный Коран";
-$("sectionNote").textContent="Арабский текст с таджвидом и перевод смыслов Эльмира Кулиева.";
+if(settings){
+$("settingsTitle").textContent=words[lang].settings;
+return;
+}
 
-if(!quranLoaded){
-quranLoaded=true;
+$("sectionPanel").classList.remove("hidden");
+
+if(isQuran){
+$("sectionTitle").textContent=words[lang].quranTitle;
+$("sectionNote").textContent=words[lang].quranDescription;
+
+if(!quranLoaded&&!quranLoading){
 loadQuranChapters();
 }
 return;
 }
 
-if(!settings){
-$("sectionTitle").textContent=s;
-
-$("sectionNote").textContent=({
-Дуа:"Раздел дуа будет добавлен после проверки источников.",
-Азкары:"Раздел азкаров будет добавлен следующим этапом.",
-"Календарь Хиджри":"Календарь будет добавлен следующим этапом.",
-Кибла:"Кибла будет добавлена следующим этапом."
-})[s]||"";
-}
-};
+$("sectionTitle").textContent=section;
+const key=sectionNotes[section];
+$("sectionNote").textContent=key?words[lang][key]:"";
+});
 });
 
-$("citySearch").addEventListener("keydown",e=>{
-if(e.key==="Enter")searchCity();
+$("citySearch").addEventListener("keydown",event=>{
+if(event.key==="Enter"){
+event.preventDefault();
+searchCity();
+}
 });
 
 function init(){
 try{
-const p=JSON.parse(localStorage.getItem("muslimLifePlace")||"null");
-
-if(p&&Number.isFinite(+p.latitude)&&Number.isFinite(+p.longitude)){
-place=p;
+const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+if(validPlace(saved))place=saved;
+}catch(error){
+console.warn("Saved city could not be restored:",error);
 }
-}catch(e){}
 
-setLang("ru");
+try{
+const savedLang=localStorage.getItem(LANG_KEY);
+if(["ru","en","ar"].includes(savedLang))lang=savedLang;
+}catch(error){}
+
+setLang(lang);
 updateCity();
+updateDate();
 
 if(place){
 loadTimes();
 }else{
-$("timeStatus").textContent=words[lang].noCity;
-$("cityName").textContent="Выберите город в настройках";
-}
+$("timeStatus").textContent=words[lang].geoLoading;
+$("cityName").textContent=words[lang].geoLoading;
 
-updateDate();
+/* При первом запуске пробуем определить город.
+   Если пользователь запретит доступ, он сможет выбрать город вручную. */
+useLocation();
+}
 
 if(clock)clearInterval(clock);
 
@@ -1446,4 +1730,3 @@ init();
 </script>
 </body>
 </html>
-
