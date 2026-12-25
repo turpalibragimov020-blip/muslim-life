@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123e32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/muslim-life/manifest.json">
 <title>Muslim Life</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <style>
 :root{--green:#123e32;--green2:#1d5b45;--green3:#28765a;--gold:#c7a45a;--gold2:#ead8a8;--paper:#f4efe4;--card:#fffdf8;--ink:#243a31;--muted:#7d857b;--line:#e8dfcd;--shadow:0 12px 32px rgba(34,54,41,.075)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 5% 0%,#d9c99b25,transparent 34%),var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c7a45a55;outline-offset:2px}
@@ -19,7 +23,7 @@ main{width:min(760px,100%);margin:auto;padding:16px 14px 28px}.panel{margin-bott
 .dashboard{position:relative;overflow:hidden;padding:20px;color:#fffdf5;border:1px solid #c7a45a77;background:radial-gradient(circle at 100% 0%,#ffffff13,transparent 36%),linear-gradient(145deg,#12382d,#1b5945 65%,#24664d);box-shadow:0 14px 34px #173f3024}.dashboard:after{content:"";position:absolute;right:-60px;top:80px;width:200px;height:200px;border:1px solid #e7d19a24;border-radius:50%;pointer-events:none}.date-top{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px}.date-month{font-size:13px;color:#e9dfc5;font-weight:600}.date-number{margin-top:5px;color:#fffdf5;font-size:58px;font-weight:800;line-height:1.05;letter-spacing:-2px}.gregorian-weekday{margin-top:5px;color:#e5e5d8;font-size:12px}.hijri-date{margin-top:13px;color:var(--gold2);font-family:Amiri,serif;font-size:21px;font-weight:700}.dashboard-emblem{width:57px;height:57px;display:grid;place-items:center;border:1px solid #d8bc7777;border-radius:18px;color:var(--gold2);background:#ffffff0a}.dashboard-emblem svg{width:36px;height:36px}.city-tools{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:17px}.city{color:#f6f1e4;font-size:12px}.next-prayer{position:relative;z-index:1;margin-top:17px;padding:16px;border:1px solid #d8bc7755;border-radius:16px;background:#071f1a55}.next-label{font-size:11px;color:#e8dfc8}.next-name{margin-top:5px;color:#fff9e9;font-size:21px;font-weight:750}.countdown{margin-top:8px;color:var(--gold2);font-size:32px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}.next-at{margin-top:5px;color:#e7e2d3;font-size:11px}
 .section-heading{display:flex;align-items:center;gap:10px;color:var(--green);font-size:15px;font-weight:800}.heading-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#f3ead6;color:#9b7938}.heading-mark svg{width:18px;height:18px}.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}.time{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:13px 12px;border:1px solid #e8dfcb;border-radius:15px;background:linear-gradient(145deg,#fbf8f0,#f4efe3)}.time:after{content:"";position:absolute;right:-17px;bottom:-24px;width:55px;height:55px;border:1px solid #c7a45a25;border-radius:50%}.time span{color:#7c8277;font-size:11px;font-weight:600}.time strong{color:var(--green);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
 .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}.nav button{position:relative;overflow:hidden;min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 5px;border:1px solid #e5dac0;border-radius:17px;background:linear-gradient(155deg,#fffdf8,#f5efe1);color:var(--green);font-size:12px;font-weight:700;line-height:1.4;box-shadow:0 4px 13px #2c392b0b;transition:transform .18s}.nav button:active{transform:scale(.97)}.nav button:before{content:"";position:absolute;inset:5px;border:1px solid #c7a45a20;border-radius:12px;pointer-events:none}.nav-icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid #e2d2ad;border-radius:15px 15px 18px 18px;background:#f0e7d3;color:#a17e3e}.nav-icon svg{width:27px;height:27px;stroke:currentColor}.nav button.active{border-color:var(--gold);background:linear-gradient(145deg,#174a39,#22654b);color:#fff8e7;box-shadow:0 7px 18px #153d3025}.nav button.active:before{border-color:#d8bc7755}.nav button.active .nav-icon{border-color:#f0dfb2;background:#d6bd80;color:#244333}
-.settings-title{color:var(--green);font-size:18px;font-weight:800}.settings-description{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6}label{display:block;margin:16px 0 7px;color:var(--green);font-size:12px;font-weight:700}input,select{width:100%;padding:12px;border:1px solid #e2d9c6;border-radius:11px;background:#fffdf8;color:var(--ink)}.btn{padding:11px 15px;border:1px solid var(--gold);border-radius:11px;background:linear-gradient(135deg,#174a39,#23644c);color:#fff8e8;font-size:12px;font-weight:700}.btn.secondary{border-color:#e2d5b8;background:#f5f0e5;color:var(--green)}.city-result{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #e5dac0;border-radius:11px;background:#f5f0e5;color:var(--green);text-align:left;font-size:12px}
+.settings-title{color:var(--green);font-size:18px;font-weight:800}.settings-description{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6}label{display:block;margin:16px 0 7px;color:var(--green);font-size:12px;font-weight:700}input,select{width:100%;padding:12px;border:1px solid #e2d9c6;border-radius:11px;background:#fffdf8;color:var(--ink)}.btn{padding:11px 15px;border:1px solid var(--gold);border-radius:11px;background:linear-gradient(135deg,#174a39,#23644c);color:#fff8e8;font-size:12px;font-weight:700}.btn.secondary{border-color:#e2d5b8;background:#f5f0e5;color:var(--green)}.btn:disabled{opacity:.5;cursor:not-allowed}.city-result{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #e5dac0;border-radius:11px;background:#f5f0e5;color:var(--green);text-align:left;font-size:12px}
 #sectionTitle{display:block;margin-bottom:8px;color:var(--green);font-size:19px;font-weight:800}#sectionPanel{min-height:125px}.quran-toolbar{display:flex;flex-direction:column;gap:10px;margin:14px 0}.quran-toolbar select{font-size:13px}.quran-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}.quran-actions button{padding:10px 13px;border:1px solid var(--gold);border-radius:10px;background:var(--green);color:#fff8e8;font-size:12px;font-weight:700}.quran-actions button:disabled{opacity:.35;cursor:not-allowed}.quran-page-info{color:var(--muted);font-size:11px;text-align:center}.ayah{padding:19px 0;border-bottom:1px solid #e9e1d0}.ayah:last-child{border-bottom:0}.ayah-number{display:inline-flex;width:29px;height:29px;align-items:center;justify-content:center;margin-bottom:13px;border:1px solid #e1d0a8;border-radius:50%;background:#f0e7d3;color:#8e713a;font-size:11px;font-weight:800}.quran-arabic{color:#173b30;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:30px;line-height:2.1;text-align:right;direction:rtl;overflow-wrap:anywhere}.quran-translation{margin-top:13px;color:#58665d;font-size:13px;line-height:1.9;text-align:left}.quran-arabic .madda_normal,.quran-arabic .madda_permissible,.quran-arabic .madda_necessary{color:#1685a5}.quran-arabic .ghunnah,.quran-arabic .ikhfa,.quran-arabic .idgham_ghunnah{color:#15965b}.quran-arabic .iqlab{color:#b47a18}.quran-arabic .qalqalah{color:#bd5b40}.quran-error{padding:13px;border:1px solid #e8d7b6;border-radius:11px;background:#fbf3e5;color:#805b25;font-size:12px;line-height:1.6}.feature-card{padding:15px;border:1px solid var(--line);border-radius:14px;background:#faf6ec;color:#5e6a60;font-size:13px;line-height:1.8}.qibla-degree{margin:12px 0;color:var(--green);font-size:30px;font-weight:800}.compass{width:190px;height:190px;display:grid;place-items:center;margin:18px auto;border:7px solid #e9dfc9;border-radius:50%;background:radial-gradient(circle,#fffdf8 55%,#f2ead8 56%);box-shadow:inset 0 0 0 1px #c7a45a}.compass-arrow{font-size:70px;color:#a17e3e;line-height:1;transform-origin:center}
 footer{padding:18px 12px 25px;color:#8b897d;font-size:10px;text-align:center}[dir=rtl] .quran-translation{text-align:right}[dir=rtl] .city-result{text-align:right}[dir=rtl] .row{flex-direction:row-reverse}
 @media(min-width:520px){.times{grid-template-columns:repeat(3,1fr)}.quran-toolbar{flex-direction:row}.quran-toolbar select{flex:1}}
@@ -58,6 +62,14 @@ footer{padding:18px 12px 25px;color:#8b897d;font-size:10px;text-align:center}[di
   <label for="citySearch" id="cityLabel">Мой город</label><div class="row"><div class="city" id="settingsCityName">Город не выбран</div><button class="btn secondary" type="button" onclick="toggleCityChooser()" id="changeCityButton">Изменить</button></div>
   <div id="cityChooser" class="hidden"><label for="citySearch" id="searchCityLabel">Найти город</label><input id="citySearch" placeholder="Например, Грозный или London"><button class="btn" type="button" onclick="searchCity()" style="margin-top:8px" id="searchButton">Найти</button><div id="cityResults"></div><button class="btn secondary" type="button" onclick="useLocation()" style="margin-top:10px;width:100%" id="locationButton">Определить местоположение</button><div id="locationStatus" class="note"></div></div>
   <label for="asrMethod" id="asrLabel">Метод Аср</label><select id="asrMethod"><option value="0">Стандартный (Шафии, Малики, Ханбали)</option><option value="1">Ханафи</option></select>
+
+  <label id="pushHeading">Уведомления о намазах</label>
+  <div class="feature-card">
+   <div id="pushStatus">Проверяем подключение уведомлений…</div>
+   <button class="btn" type="button" id="pushButton" style="margin-top:12px;width:100%" disabled>Включить уведомления</button>
+   <div class="note" id="pushNote">Разрешите уведомления, чтобы получать напоминания о намазах.</div>
+  </div>
+
   <div class="note" id="settingsNote">Официальное расписание показывается только при подтверждённом совпадении города и даты. Расчётные данные отмечаются отдельно.</div>
  </section>
  <section class="panel hidden" id="sectionPanel"><strong id="sectionTitle"></strong><div class="note" id="sectionNote"></div>
@@ -70,20 +82,149 @@ footer{padding:18px 12px 25px;color:#8b897d;font-size:10px;text-align:center}[di
 "use strict";
 const $=id=>document.getElementById(id);
 const WORKER_QURAN="https://muslim-life-api.turpalibragimov020.workers.dev/api/v1/quran";
+const API_BASE="https://muslim-life-api.turpalibragimov020.workers.dev";
+const ONESIGNAL_APP_ID="1e4ffdc8-a762-47d6-bee2-3df9fed55223";
 const ASSOLAT="https://assolat.ru";
 const ALADHAN="https://api.aladhan.com/v1";
 const KULIEV_ID=45,STORAGE_KEY="muslimLifePlace",LANG_KEY="muslimLifeLanguage",ASR_KEY="muslimLifeAsr";
 let place=null,lang="ru",todayTimings=null,tomorrowTimings=null,sourceInfo=null,clock=null,requestSeq=0;
 let quranChapters=[],quranPage=1,quranTotalPages=1,quranChapter=1,quranLoading=false,quranLoaded=false;
+
+/* OneSignal push notifications */
+let oneSignalInstance=null;
+let pushReady=false;
+let pushBusy=false;
+
+function getDeviceUserId(){
+ let id=localStorage.getItem("muslimLifeDeviceId");
+ if(!id){
+  id=crypto.randomUUID();
+  localStorage.setItem("muslimLifeDeviceId",id);
+ }
+ return id;
+}
+function updatePushUI(statusKey,noteKey,enabled){
+ const status=$("pushStatus");
+ const note=$("pushNote");
+ const button=$("pushButton");
+ if(status)status.textContent=t(statusKey);
+ if(note)note.textContent=t(noteKey);
+ if(button){
+  button.textContent=t(enabled?"pushDisable":"pushEnable");
+  button.disabled=!pushReady||pushBusy;
+ }
+}
+async function registerPushOnServer(){
+ if(!oneSignalInstance)return;
+ const sub=oneSignalInstance.User.PushSubscription;
+ const subscriptionId=sub&&sub.id;
+ if(!subscriptionId){
+  updatePushUI("pushChecking","pushWait",false);
+  return;
+ }
+ const payload={
+  subscriptionId:subscriptionId,
+  onesignalId:oneSignalInstance.User.onesignalId||"",
+  userId:getDeviceUserId(),
+  platform:/iPhone|iPad|iPod/i.test(navigator.userAgent)?"ios":"web"
+ };
+ const response=await fetch(API_BASE+"/api/v1/notifications/subscribe",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(payload)
+ });
+ if(!response.ok)throw Error("Subscription registration failed: "+response.status);
+ updatePushUI("pushEnabled","pushRegistered",true);
+}
+async function waitAndRegisterPush(){
+ for(let i=0;i<12;i++){
+  try{
+   if(oneSignalInstance&&oneSignalInstance.User.PushSubscription.id){
+    await registerPushOnServer();
+    return;
+   }
+  }catch(e){console.error("Push registration:",e)}
+  await new Promise(resolve=>setTimeout(resolve,1000));
+ }
+ updatePushUI("pushChecking","pushWait",true);
+}
+async function enablePushSubscription(){
+ if(!oneSignalInstance)throw Error("OneSignal is not ready");
+ await oneSignalInstance.User.PushSubscription.optIn();
+ await waitAndRegisterPush();
+}
+async function disablePushSubscription(){
+ if(!oneSignalInstance)return;
+ const sub=oneSignalInstance.User.PushSubscription;
+ const subscriptionId=sub&&sub.id;
+ if(subscriptionId){
+  const response=await fetch(API_BASE+"/api/v1/notifications/unsubscribe",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({subscriptionId:subscriptionId})
+  });
+  if(!response.ok)throw Error("Unsubscribe failed: "+response.status);
+ }
+ await sub.optOut();
+ updatePushUI("pushDisabled","pushDisabledNote",false);
+}
+$("pushButton").addEventListener("click",async()=>{
+ if(!pushReady||pushBusy)return;
+ pushBusy=true;
+ $("pushButton").disabled=true;
+ try{
+  const optedIn=!!oneSignalInstance.User.PushSubscription.optedIn;
+  if(optedIn)await disablePushSubscription();
+  else await enablePushSubscription();
+ }catch(e){
+  console.error("OneSignal:",e);
+  updatePushUI("pushError","pushErrorNote",false);
+ }finally{
+  pushBusy=false;
+  if(oneSignalInstance){
+   const enabled=!!oneSignalInstance.User.PushSubscription.optedIn;
+   $("pushButton").textContent=t(enabled?"pushDisable":"pushEnable");
+  }
+  $("pushButton").disabled=!pushReady;
+ }
+});
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+window.OneSignalDeferred.push(async function(OneSignal){
+ try{
+  await OneSignal.init({
+   appId:ONESIGNAL_APP_ID,
+   serviceWorkerPath:"/muslim-life/OneSignalSDKWorker.js",
+   serviceWorkerParam:{scope:"/muslim-life/"}
+  });
+  oneSignalInstance=OneSignal;
+  pushReady=true;
+  const sub=OneSignal.User.PushSubscription;
+  if(sub.optedIn){
+   updatePushUI("pushChecking","pushWait",true);
+   await waitAndRegisterPush();
+  }else{
+   updatePushUI("pushNotEnabled","pushPermissionHint",false);
+  }
+  sub.addEventListener("change",()=>{
+   if(sub.optedIn)waitAndRegisterPush();
+   else updatePushUI("pushNotEnabled","pushPermissionHint",false);
+  });
+ }catch(e){
+  console.error("OneSignal initialization:",e);
+  pushReady=false;
+  updatePushUI("pushUnavailable","pushUnavailableNote",false);
+ }
+});
+
 const prayerKeys=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
 const names={ru:{Fajr:"Фаджр",Dhuhr:"Зухр",Asr:"Аср",Maghrib:"Магриб",Isha:"Иша"},en:{Fajr:"Fajr",Dhuhr:"Dhuhr",Asr:"Asr",Maghrib:"Maghrib",Isha:"Isha"},ar:{Fajr:"الفجر",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"}};
 const W={
-ru:{welcome:"Ассаляму алейкум!",tagline:"Ваш помощник в повседневной исламской жизни",prayers:"Время намазов",next:"Следующий намаз",loading:"Загружаем расписание…",fail:"Не удалось загрузить расписание. Проверьте интернет или выберите другой город.",noCity:"Выберите город в настройках.",at:"Время намаза:",choose:"Город не выбран",settings:"Настройки",settingsDescription:"Настройте город и параметры приложения.",cityLabel:"Мой город",change:"Изменить",searchCity:"Найти город",search:"Найти",location:"Определить местоположение",settingsNote:"Официальное расписание показывается только при подтверждённом совпадении города и даты. Расчётные данные отмечаются отдельно.",footer:"Muslim Life · Минимум данных · Геолокация только с вашего разрешения",quranTitle:"Священный Коран",quranDescription:"Арабский текст с таджвидом и перевод смыслов Эльмира Кулиева.",quranLoading:"Загружаем список 114 сур…",chooseSurah:"Выберите суру для чтения.",versesLoading:"Загружаем аяты…",translation:"Перевод смыслов Эльмира Кулиева",prev:"← Назад",nextPage:"Далее →",page:"Страница",of:"из",surah:"Сура",verses:"аятов",translationUnavailable:"Перевод этого аята недоступен.",quranError:"Не удалось загрузить аяты. Проверьте соединение и попробуйте ещё раз.",chaptersError:"Не удалось загрузить список сур. Проверьте интернет и повторите попытку.",duaTitle:"Дуа",duaNote:"Подборка дуа будет добавлена после проверки арабского текста, транслитерации и источников.",adhkarTitle:"Азкары",adhkarNote:"Утренние и вечерние азкары будут добавлены после проверки текстов и источников.",calendarTitle:"Календарь Хиджри",calendarNote:"Хиджри-дата на главном экране формируется календарём устройства. Расширенный календарь будет добавлен отдельно.",qiblaTitle:"Направление Киблы",qiblaNote:"Направление рассчитано по координатам вашего местоположения и направлению на Каабу.",official:"Официальное расписание ДУМ ЧР · Assolat",aladhan:"Расчётный источник: AlAdhan. Время может отличаться от расписания местной мечети.",notSubstituted:"Расписание недоступно. Непроверенные значения не показаны.",geoLoading:"Определяем ваше местоположение…",geoDenied:"Не удалось определить местоположение. Разрешите доступ или выберите город вручную.",geoUnsupported:"Браузер не поддерживает геолокацию. Выберите город вручную.",empty:"Город не найден.",citySearchError:"Не удалось найти город. Проверьте интернет.",noOfficialCity:"Город не найден в списке Assolat. Официальное расписание не подменено другим городом.",noOfficialDate:"Официальное расписание для этого города или даты не найдено.",asrLabel:"Метод Аср",standard:"Стандартный (Шафии, Малики, Ханбали)",hanafi:"Ханафи",qiblaUnavailable:"Сначала разрешите геолокацию или выберите город.",bearing:"От севера по часовой стрелке"},
-en:{welcome:"Assalamu alaikum!",tagline:"Your companion in everyday Muslim life",prayers:"Prayer times",next:"Next prayer",loading:"Loading timetable…",fail:"Could not load prayer times. Check your connection or choose another city.",noCity:"Choose a city in settings.",at:"Prayer time:",choose:"No city selected",settings:"Settings",settingsDescription:"Set your city and app preferences.",cityLabel:"My city",change:"Change",searchCity:"Find a city",search:"Search",location:"Use my location",settingsNote:"Official timetables are shown only when the city and date match. Calculated times are labelled separately.",footer:"Muslim Life · Minimal data · Location only with your permission",quranTitle:"The Holy Qur’an",quranDescription:"Arabic text with tajweed and the meaning translation by Elmir Kuliev.",quranLoading:"Loading the 114 surahs…",chooseSurah:"Choose a surah to read.",versesLoading:"Loading verses…",translation:"Meaning translation by Elmir Kuliev",prev:"← Previous",nextPage:"Next →",page:"Page",of:"of",surah:"Surah",verses:"verses",translationUnavailable:"Translation is unavailable for this verse.",quranError:"Could not load verses. Check your connection and try again.",chaptersError:"Could not load the surah list. Check your internet connection.",duaTitle:"Dua",duaNote:"A dua collection will be added after verifying Arabic text, transliteration and sources.",adhkarTitle:"Adhkar",adhkarNote:"Morning and evening adhkar will be added after verifying the texts and sources.",calendarTitle:"Hijri calendar",calendarNote:"The Hijri date on the home screen uses your device calendar. A full calendar will be added separately.",qiblaTitle:"Qibla direction",qiblaNote:"The direction is calculated from your location coordinates towards the Kaaba.",official:"Official DUM CR timetable · Assolat",aladhan:"Calculated source: AlAdhan. Times may differ from your local mosque.",notSubstituted:"Timetable unavailable. Unverified values have not been displayed.",geoLoading:"Finding your location…",geoDenied:"Could not get your location. Allow access or choose a city manually.",geoUnsupported:"This browser does not support geolocation. Choose a city manually.",empty:"City not found.",citySearchError:"Could not search for the city. Check your internet connection.",noOfficialCity:"City not found in the Assolat list. No other city has been substituted.",noOfficialDate:"The official timetable for this city or date was not found.",asrLabel:"Asr method",standard:"Standard (Shafi’i, Maliki, Hanbali)",hanafi:"Hanafi",qiblaUnavailable:"Allow location access or choose a city first.",bearing:"Clockwise from north"},
-ar:{welcome:"السلام عليكم",tagline:"رفيقك في الحياة الإسلامية اليومية",prayers:"مواقيت الصلاة",next:"الصلاة القادمة",loading:"جارٍ تحميل المواقيت…",fail:"تعذر تحميل المواقيت. تحقق من الإنترنت أو اختر مدينة أخرى.",noCity:"اختر مدينة من الإعدادات.",at:"وقت الصلاة:",choose:"لم يتم اختيار مدينة",settings:"الإعدادات",settingsDescription:"اضبط مدينتك وتفضيلات التطبيق.",cityLabel:"مدينتي",change:"تغيير",searchCity:"ابحث عن مدينة",search:"بحث",location:"تحديد موقعي",settingsNote:"لا يظهر الجدول الرسمي إلا عند تطابق المدينة والتاريخ. ويتم توضيح المواقيت المحسوبة بشكل منفصل.",footer:"Muslim Life · بيانات محدودة · الموقع بإذنك فقط",quranTitle:"القرآن الكريم",quranDescription:"النص العربي مع التجويد وترجمة معاني إلمير كولييف.",quranLoading:"جارٍ تحميل السور الـ 114…",chooseSurah:"اختر سورة للقراءة.",versesLoading:"جارٍ تحميل الآيات…",translation:"ترجمة معاني إلمير كولييف",prev:"السابق ←",nextPage:"التالي →",page:"صفحة",of:"من",surah:"سورة",verses:"آيات",translationUnavailable:"الترجمة غير متاحة لهذه الآية.",quranError:"تعذر تحميل الآيات. تحقق من الإنترنت وحاول مرة أخرى.",chaptersError:"تعذر تحميل قائمة السور. تحقق من اتصال الإنترنت.",duaTitle:"الدعاء",duaNote:"ستتم إضافة مجموعة الأدعية بعد التحقق من النص العربي والمصادر.",adhkarTitle:"الأذكار",adhkarNote:"ستتم إضافة أذكار الصباح والمساء بعد التحقق من النصوص والمصادر.",calendarTitle:"التقويم الهجري",calendarNote:"يستخدم التاريخ الهجري في الصفحة الرئيسية تقويم الجهاز. ستتم إضافة تقويم كامل لاحقاً.",qiblaTitle:"اتجاه القبلة",qiblaNote:"يتم حساب الاتجاه من إحداثيات موقعك إلى الكعبة.",official:"الجدول الرسمي للإدارة الدينية الشيشانية · Assolat",aladhan:"المصدر الحسابي: AlAdhan. قد تختلف المواقيت عن المسجد المحلي.",notSubstituted:"المواقيت غير متاحة. لم يتم عرض قيم غير مؤكدة.",geoLoading:"جارٍ تحديد موقعك…",geoDenied:"تعذر تحديد موقعك. اسمح بالوصول أو اختر مدينة يدوياً.",geoUnsupported:"المتصفح لا يدعم تحديد الموقع. اختر مدينة يدوياً.",empty:"لم يتم العثور على المدينة.",citySearchError:"تعذر البحث عن المدينة. تحقق من الإنترنت.",noOfficialCity:"لم يتم العثور على المدينة في قائمة Assolat. لم يتم استبدالها بمدينة أخرى.",noOfficialDate:"لم يتم العثور على جدول رسمي لهذه المدينة أو لهذا التاريخ.",asrLabel:"طريقة العصر",standard:"المذهب الشافعي والمالكي والحنبلي",hanafi:"الحنفي",qiblaUnavailable:"اسمح بتحديد الموقع أو اختر مدينة أولاً.",bearing:"مع عقارب الساعة من الشمال"}
+ru:{welcome:"Ассаляму алейкум!",tagline:"Ваш помощник в повседневной исламской жизни",prayers:"Время намазов",next:"Следующий намаз",loading:"Загружаем расписание…",fail:"Не удалось загрузить расписание. Проверьте интернет или выберите другой город.",noCity:"Выберите город в настройках.",at:"Время намаза:",choose:"Город не выбран",settings:"Настройки",settingsDescription:"Настройте город и параметры приложения.",cityLabel:"Мой город",change:"Изменить",searchCity:"Найти город",search:"Найти",location:"Определить местоположение",settingsNote:"Официальное расписание показывается только при подтверждённом совпадении города и даты. Расчётные данные отмечаются отдельно.",footer:"Muslim Life · Минимум данных · Геолокация только с вашего разрешения",quranTitle:"Священный Коран",quranDescription:"Арабский текст с таджвидом и перевод смыслов Эльмира Кулиева.",quranLoading:"Загружаем список 114 сур…",chooseSurah:"Выберите суру для чтения.",versesLoading:"Загружаем аяты…",translation:"Перевод смыслов Эльмира Кулиева",prev:"← Назад",nextPage:"Далее →",page:"Страница",of:"из",surah:"Сура",verses:"аятов",translationUnavailable:"Перевод этого аята недоступен.",quranError:"Не удалось загрузить аяты. Проверьте соединение и попробуйте ещё раз.",chaptersError:"Не удалось загрузить список сур. Проверьте интернет и повторите попытку.",duaTitle:"Дуа",duaNote:"Подборка дуа будет добавлена после проверки арабского текста, транслитерации и источников.",adhkarTitle:"Азкары",adhkarNote:"Утренние и вечерние азкары будут добавлены после проверки текстов и источников.",calendarTitle:"Календарь Хиджри",calendarNote:"Хиджри-дата на главном экране формируется календарём устройства. Расширенный календарь будет добавлен отдельно.",qiblaTitle:"Направление Киблы",qiblaNote:"Направление рассчитано по координатам вашего местоположения и направлению на Каабу.",official:"Официальное расписание ДУМ ЧР · Assolat",aladhan:"Расчётный источник: AlAdhan. Время может отличаться от расписания местной мечети.",notSubstituted:"Расписание недоступно. Непроверенные значения не показаны.",geoLoading:"Определяем ваше местоположение…",geoDenied:"Не удалось определить местоположение. Разрешите доступ или выберите город вручную.",geoUnsupported:"Браузер не поддерживает геолокацию. Выберите город вручную.",empty:"Город не найден.",citySearchError:"Не удалось найти город. Проверьте интернет.",noOfficialCity:"Город не найден в списке Assolat. Официальное расписание не подменено другим городом.",noOfficialDate:"Официальное расписание для этого города или даты не найдено.",asrLabel:"Метод Аср",standard:"Стандартный (Шафии, Малики, Ханбали)",hanafi:"Ханафи",qiblaUnavailable:"Сначала разрешите геолокацию или выберите город.",bearing:"От севера по часовой стрелке",pushHeading:"Уведомления о намазах",pushEnable:"Включить уведомления",pushDisable:"Отключить уведомления",pushChecking:"Проверяем подключение уведомлений…",pushWait:"Ожидаем регистрацию устройства. Если это занимает долго, откройте приложение с иконки на главном экране.",pushEnabled:"Уведомления включены",pushRegistered:"Устройство зарегистрировано. Автоматическая отправка азана ещё не настроена.",pushNotEnabled:"Уведомления не включены",pushPermissionHint:"Нажмите кнопку, чтобы разрешить уведомления.",pushDisabled:"Уведомления отключены",pushDisabledNote:"Вы сможете включить их снова в настройках.",pushError:"Не удалось изменить настройки уведомлений",pushErrorNote:"Проверьте разрешение уведомлений и попробуйте ещё раз.",pushUnavailable:"Сервис уведомлений пока недоступен",pushUnavailableNote:"Проверьте подключение к интернету и попробуйте позже."},
+en:{welcome:"Assalamu alaikum!",tagline:"Your companion in everyday Muslim life",prayers:"Prayer times",next:"Next prayer",loading:"Loading timetable…",fail:"Could not load prayer times. Check your connection or choose another city.",noCity:"Choose a city in settings.",at:"Prayer time:",choose:"No city selected",settings:"Settings",settingsDescription:"Set your city and app preferences.",cityLabel:"My city",change:"Change",searchCity:"Find a city",search:"Search",location:"Use my location",settingsNote:"Official timetables are shown only when the city and date match. Calculated times are labelled separately.",footer:"Muslim Life · Minimal data · Location only with your permission",quranTitle:"The Holy Qur’an",quranDescription:"Arabic text with tajweed and the meaning translation by Elmir Kuliev.",quranLoading:"Loading the 114 surahs…",chooseSurah:"Choose a surah to read.",versesLoading:"Loading verses…",translation:"Meaning translation by Elmir Kuliev",prev:"← Previous",nextPage:"Next →",page:"Page",of:"of",surah:"Surah",verses:"verses",translationUnavailable:"Translation is unavailable for this verse.",quranError:"Could not load verses. Check your connection and try again.",chaptersError:"Could not load the surah list. Check your internet connection.",duaTitle:"Dua",duaNote:"A dua collection will be added after verifying Arabic text, transliteration and sources.",adhkarTitle:"Adhkar",adhkarNote:"Morning and evening adhkar will be added after verifying the texts and sources.",calendarTitle:"Hijri calendar",calendarNote:"The Hijri date on the home screen uses your device calendar. A full calendar will be added separately.",qiblaTitle:"Qibla direction",qiblaNote:"The direction is calculated from your location coordinates towards the Kaaba.",official:"Official DUM CR timetable · Assolat",aladhan:"Calculated source: AlAdhan. Times may differ from your local mosque.",notSubstituted:"Timetable unavailable. Unverified values have not been displayed.",geoLoading:"Finding your location…",geoDenied:"Could not get your location. Allow access or choose a city manually.",geoUnsupported:"This browser does not support geolocation. Choose a city manually.",empty:"City not found.",citySearchError:"Could not search for the city. Check your internet connection.",noOfficialCity:"City not found in the Assolat list. No other city has been substituted.",noOfficialDate:"The official timetable for this city or date was not found.",asrLabel:"Asr method",standard:"Standard (Shafi’i, Maliki, Hanbali)",hanafi:"Hanafi",qiblaUnavailable:"Allow location access or choose a city first.",bearing:"Clockwise from north",pushHeading:"Prayer notifications",pushEnable:"Enable notifications",pushDisable:"Disable notifications",pushChecking:"Checking notification connection…",pushWait:"Waiting for device registration. If this takes too long, open the app from its Home Screen icon.",pushEnabled:"Notifications enabled",pushRegistered:"Device registered. Automatic azan delivery is not configured yet.",pushNotEnabled:"Notifications are not enabled",pushPermissionHint:"Tap the button to allow notifications.",pushDisabled:"Notifications disabled",pushDisabledNote:"You can enable them again in settings.",pushError:"Could not change notification settings",pushErrorNote:"Check notification permissions and try again.",pushUnavailable:"Notification service is currently unavailable",pushUnavailableNote:"Check your internet connection and try again later."},
+ar:{welcome:"السلام عليكم",tagline:"رفيقك في الحياة الإسلامية اليومية",prayers:"مواقيت الصلاة",next:"الصلاة القادمة",loading:"جارٍ تحميل المواقيت…",fail:"تعذر تحميل المواقيت. تحقق من الإنترنت أو اختر مدينة أخرى.",noCity:"اختر مدينة من الإعدادات.",at:"وقت الصلاة:",choose:"لم يتم اختيار مدينة",settings:"الإعدادات",settingsDescription:"اضبط مدينتك وتفضيلات التطبيق.",cityLabel:"مدينتي",change:"تغيير",searchCity:"ابحث عن مدينة",search:"بحث",location:"تحديد موقعي",settingsNote:"لا يظهر الجدول الرسمي إلا عند تطابق المدينة والتاريخ. ويتم توضيح المواقيت المحسوبة بشكل منفصل.",footer:"Muslim Life · بيانات محدودة · الموقع بإذنك فقط",quranTitle:"القرآن الكريم",quranDescription:"النص العربي مع التجويد وترجمة معاني إلمير كولييف.",quranLoading:"جارٍ تحميل السور الـ 114…",chooseSurah:"اختر سورة للقراءة.",versesLoading:"جارٍ تحميل الآيات…",translation:"ترجمة معاني إلمير كولييف",prev:"السابق ←",nextPage:"التالي →",page:"صفحة",of:"من",surah:"سورة",verses:"آيات",translationUnavailable:"الترجمة غير متاحة لهذه الآية.",quranError:"تعذر تحميل الآيات. تحقق من الإنترنت وحاول مرة أخرى.",chaptersError:"تعذر تحميل قائمة السور. تحقق من اتصال الإنترنت.",duaTitle:"الدعاء",duaNote:"ستتم إضافة مجموعة الأدعية بعد التحقق من النص العربي والمصادر.",adhkarTitle:"الأذكار",adhkarNote:"ستتم إضافة أذكار الصباح والمساء بعد التحقق من النصوص والمصادر.",calendarTitle:"التقويم الهجري",calendarNote:"يستخدم التاريخ الهجري في الصفحة الرئيسية تقويم الجهاز. ستتم إضافة تقويم كامل لاحقاً.",qiblaTitle:"اتجاه القبلة",qiblaNote:"يتم حساب الاتجاه من إحداثيات موقعك إلى الكعبة.",official:"الجدول الرسمي للإدارة الدينية الشيشانية · Assolat",aladhan:"المصدر الحسابي: AlAdhan. قد تختلف المواقيت عن المسجد المحلي.",notSubstituted:"المواقيت غير متاحة. لم يتم عرض قيم غير مؤكدة.",geoLoading:"جارٍ تحديد موقعك…",geoDenied:"تعذر تحديد موقعك. اسمح بالوصول أو اختر مدينة يدوياً.",geoUnsupported:"المتصفح لا يدعم تحديد الموقع. اختر مدينة يدوياً.",empty:"لم يتم العثور على المدينة.",citySearchError:"تعذر البحث عن المدينة. تحقق من الإنترنت.",noOfficialCity:"لم يتم العثور على المدينة في قائمة Assolat. لم يتم استبدالها بمدينة أخرى.",noOfficialDate:"لم يتم العثور على جدول رسمي لهذه المدينة أو لهذا التاريخ.",asrLabel:"طريقة العصر",standard:"المذهب الشافعي والمالكي والحنبلي",hanafi:"الحنفي",qiblaUnavailable:"اسمح بتحديد الموقع أو اختر مدينة أولاً.",bearing:"مع عقارب الساعة من الشمال",pushHeading:"إشعارات الصلاة",pushEnable:"تفعيل الإشعارات",pushDisable:"إيقاف الإشعارات",pushChecking:"جارٍ التحقق من الإشعارات…",pushWait:"بانتظار تسجيل الجهاز. إذا طال الانتظار، افتح التطبيق من أيقونته على الشاشة الرئيسية.",pushEnabled:"الإشعارات مفعّلة",pushRegistered:"تم تسجيل الجهاز. لم يتم إعداد الإرسال التلقائي للأذان بعد.",pushNotEnabled:"الإشعارات غير مفعّلة",pushPermissionHint:"اضغط على الزر للسماح بالإشعارات.",pushDisabled:"تم إيقاف الإشعارات",pushDisabledNote:"يمكنك تفعيلها مرة أخرى من الإعدادات.",pushError:"تعذر تغيير إعدادات الإشعارات",pushErrorNote:"تحقق من أذونات الإشعارات وحاول مرة أخرى.",pushUnavailable:"خدمة الإشعارات غير متاحة حالياً",pushUnavailableNote:"تحقق من اتصال الإنترنت وحاول لاحقاً."}
 };
 function t(k){return W[lang][k]||W.ru[k]||k}
-function setLang(v){if(!["ru","en","ar"].includes(v))return;lang=v;try{localStorage.setItem(LANG_KEY,v)}catch(e){}document.documentElement.lang=v;document.documentElement.dir=v==="ar"?"rtl":"ltr";$("welcome").textContent=t("welcome");$("tagline").textContent=t("tagline");$("prayerHeading").textContent=t("prayers");$("nextLabel").textContent=t("next");$("settingsTitle").textContent=t("settings");$("settingsDescription").textContent=t("settingsDescription");$("cityLabel").textContent=t("cityLabel");$("changeCityButton").textContent=t("change");$("searchCityLabel").textContent=t("searchCity");$("searchButton").textContent=t("search");$("locationButton").textContent=t("location");$("settingsNote").textContent=t("settingsNote");$("footerText").textContent=t("footer");$("asrLabel").textContent=t("asrLabel");$("asrMethod").options[0].text=t("standard");$("asrMethod").options[1].text=t("hanafi");$("citySearch").placeholder=v==="ru"?"Например, Грозный или London":v==="en"?"For example, London or Grozny":"مثال: لندن أو غروزني";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===v));const labs={fajr:["Фаджр","Fajr","الفجر"],sunrise:["Восход","Sunrise","الشروق"],dhuhr:["Зухр","Dhuhr","الظهر"],asr:["Аср","Asr","العصر"],maghrib:["Магриб","Maghrib","المغرب"],isha:["Иша","Isha","العشاء"]};Object.entries(labs).forEach(([id,a])=>$(id+"Label").textContent=a[["ru","en","ar"].indexOf(v)]);$("quranPrev").textContent=t("prev");$("quranNext").textContent=t("nextPage");if(quranLoaded){$("sectionTitle").textContent=t("quranTitle");$("sectionNote").textContent=t("quranDescription");}updateDate();updateCity();updateNext()}
+function setLang(v){if(!["ru","en","ar"].includes(v))return;lang=v;try{localStorage.setItem(LANG_KEY,v)}catch(e){}document.documentElement.lang=v;document.documentElement.dir=v==="ar"?"rtl":"ltr";$("welcome").textContent=t("welcome");$("tagline").textContent=t("tagline");$("prayerHeading").textContent=t("prayers");$("nextLabel").textContent=t("next");$("settingsTitle").textContent=t("settings");$("settingsDescription").textContent=t("settingsDescription");$("cityLabel").textContent=t("cityLabel");$("changeCityButton").textContent=t("change");$("searchCityLabel").textContent=t("searchCity");$("searchButton").textContent=t("search");$("locationButton").textContent=t("location");$("settingsNote").textContent=t("settingsNote");$("footerText").textContent=t("footer");$("asrLabel").textContent=t("asrLabel");$("pushHeading").textContent=t("pushHeading");$("asrMethod").options[0].text=t("standard");$("asrMethod").options[1].text=t("hanafi");$("citySearch").placeholder=v==="ru"?"Например, Грозный или London":v==="en"?"For example, London or Grozny":"مثال: لندن أو غروزني";document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===v));const labs={fajr:["Фаджр","Fajr","الفجر"],sunrise:["Восход","Sunrise","الشروق"],dhuhr:["Зухр","Dhuhr","الظهر"],asr:["Аср","Asr","العصر"],maghrib:["Магриб","Maghrib","المغرب"],isha:["Иша","Isha","العشاء"]};Object.entries(labs).forEach(([id,a])=>$(id+"Label").textContent=a[["ru","en","ar"].indexOf(v)]);$("quranPrev").textContent=t("prev");$("quranNext").textContent=t("nextPage");if(quranLoaded){$("sectionTitle").textContent=t("quranTitle");$("sectionNote").textContent=t("quranDescription");}if(oneSignalInstance){const enabled=!!oneSignalInstance.User.PushSubscription.optedIn;updatePushUI(enabled?"pushEnabled":"pushNotEnabled",enabled?"pushRegistered":"pushPermissionHint",enabled)}else if(!pushReady){$("pushButton").textContent=t("pushEnable")}updateDate();updateCity();updateNext()}
 function validPlace(p){return p&&typeof p.name==="string"&&Number.isFinite(Number(p.latitude))&&Number.isFinite(Number(p.longitude))&&Math.abs(Number(p.latitude))<=90&&Math.abs(Number(p.longitude))<=180}
 function updateCity(){const n=place?[place.name,place.admin1,place.country].filter(Boolean).join(", "):t("choose");$("cityName").textContent=n;$("settingsCityName").textContent=n}
 function toggleCityChooser(){$("cityChooser").classList.toggle("hidden")}
@@ -123,7 +264,7 @@ function openSection(key,button){activeSection=key;document.querySelectorAll("[d
 document.querySelectorAll("[data-section]").forEach(b=>b.addEventListener("click",()=>openSection(b.dataset.section,b)));
 $("citySearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchCity()}});
 $("asrMethod").addEventListener("change",()=>{try{localStorage.setItem(ASR_KEY,$("asrMethod").value)}catch(e){}if(place&&!isChechnya())loadTimes()});
-function init(){try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(validPlace(p))place=p}catch(e){}try{const l=localStorage.getItem(LANG_KEY);if(["ru","en","ar"].includes(l))lang=l;const a=localStorage.getItem(ASR_KEY);if(a==="0"||a==="1")$("asrMethod").value=a}catch(e){}setLang(lang);updateCity();updateDate();if(place)loadTimes();else{ $("timeStatus").textContent=t("geoLoading");$("cityName").textContent=t("geoLoading");useLocation()}if(clock)clearInterval(clock);clock=setInterval(()=>{updateDate();updateNext();if(place&&todayTimings&&iso()!==$("today").textContent)loadTimes()},1000)}
+function init(){try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(validPlace(p))place=p}catch(e){}try{const l=localStorage.getItem(LANG_KEY);if(["ru","en","ar"].includes(l))lang=l;const a=localStorage.getItem(ASR_KEY);if(a==="0"||a==="1")$("asrMethod").value=a}catch(e){}setLang(lang);updateCity();updateDate();if(place)loadTimes();else{$("timeStatus").textContent=t("geoLoading");$("cityName").textContent=t("geoLoading");useLocation()}if(clock)clearInterval(clock);clock=setInterval(()=>{updateDate();updateNext();if(place&&todayTimings&&iso()!==$("today").textContent)loadTimes()},1000)}
 init();
 </script>
 </body>
